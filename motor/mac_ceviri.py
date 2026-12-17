@@ -146,6 +146,13 @@ def calistir() -> int:
     if not bekleyen:
         log("Mac çevirisi: bulutta çeviri bekleyen metin yok.")
         return 0
+    # Çeviri sürerken Mac'in boşta uykuya geçmesini engelle (kapak kapanınca yine uyur).
+    # caffeinate bu işlem bitince ya da süre dolunca kendiliğinden kapanır.
+    try:
+        subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid()), "-t", str(int(sure_dk * 60) + 600)],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
 
     cevirmen = Cevirmen(True, 0, motor="apple")
     metinler = [x["m"] for x in bekleyen]

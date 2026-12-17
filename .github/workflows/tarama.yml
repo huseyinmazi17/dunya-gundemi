@@ -85,6 +85,17 @@ jobs:
 
       - name: Yayınla
         id: yayin
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Yayını yeniden denemeden önce bekle
+        # GitHub'ın yayın servisi ara sıra geçici hata verir ("No artifacts named github-pages");
+        # bir dakika sonra bir kez daha denenir.
+        if: steps.yayin.outcome == 'failure'
+        run: sleep 60
+
+      - name: Yayınla (ikinci deneme)
+        if: steps.yayin.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Zamanlamayı canlı tut
