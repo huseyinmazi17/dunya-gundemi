@@ -1,0 +1,84 @@
+name: Dünya Gündemi taraması
+
+on:
+  schedule:
+    # Saatler UTC. Türkiye saatiyle 05:47'den başlayarak 3 saatte bir (sabah raporu 06:00 civarı hazır olur).
+    # GitHub zamanlanmış işleri yoğunlukta birkaç dakika geciktirebilir.
+    - cron: "47 2-23/3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    env:
+      TZ: Europe/Istanbul
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Önceki taramanın verisini yükle
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            veri
+            rapor/arsiv
+          key: durum-${{ github.run_id }}
+          restore-keys: durum-
+
+      - name: İlk çalıştırmada Mac'ten gelen veriyi aç
+        run: |
+          if [ ! -f veri/havuz.json ]; then
+            tar -xzf tohum/durum.tar.gz
+            echo "Başlangıç verisi açıldı."
+          fi
+
+      - name: Tara, sınıflandır, önceliklendir, raporla
+        run: python3 motor/gundem.py
+
+      - name: Veriyi sonraki tarama için sakla
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            veri
+            rapor/arsiv
+          key: durum-${{ github.run_id }}
+
+      - name: Siteyi hazırla
+        run: |
+          mkdir -p _site/masaustu
+          cp -R mobil/. _site/
+          cp rapor/index.html _site/masaustu/index.html
+          if [ -d rapor/arsiv ]; then cp -R rapor/arsiv _site/masaustu/arsiv; fi
+          du -sh _site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Yayınla
+        id: yayin
+        uses: actions/deploy-pages@v5
+
+      - name: Zamanlamayı canlı tut
+        # GitHub, 60 gün hareketsiz kalan herkese açık depolarda zamanlanmış işleri kapatır.
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/tarama.yml/enable" || true

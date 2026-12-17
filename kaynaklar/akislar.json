@@ -1,0 +1,2683 @@
+{
+ "france24.com": {
+  "ad": "France 24",
+  "akislar": [
+   "https://www.france24.com/en/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "dw.com": {
+  "ad": "Deutsche Welle",
+  "akislar": [
+   "https://rss.dw.com/rdf/rss-en-all"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "aa.com.tr": {
+  "ad": "Anadolu Ajansı",
+  "akislar": [
+   "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+   "https://www.aa.com.tr/tr/rss/default?cat=dunya"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "euronews.com": {
+  "ad": "Euronews",
+  "akislar": [
+   "https://www.euronews.com/rss?format=mrss&level=theme&name=news"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "aljazeera.com": {
+  "ad": "Al Jazeera English",
+  "akislar": [
+   "https://www.aljazeera.com/xml/rss/all.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "africanews.com": {
+  "ad": "Africanews",
+  "akislar": [
+   "https://www.africanews.com/feed/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "bbc.com/news": {
+  "ad": "BBC News",
+  "akislar": [
+   "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "https://feeds.bbci.co.uk/news/business/rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "cgtn.com": {
+  "ad": "CGTN",
+  "akislar": [
+   "https://www.cgtn.com/subscribe/rss/section/world.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tass.com": {
+  "ad": "TASS",
+  "akislar": [
+   "https://tass.com/rss/v2.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "rfi.fr": {
+  "ad": "RFI",
+  "akislar": [
+   "https://www.rfi.fr/en/rss",
+   "https://www.rfi.fr/fr/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "voanews.com": {
+  "ad": "VOA",
+  "akislar": [
+   "https://www.voanews.com/api/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ansa.it": {
+  "ad": "ANSA",
+  "akislar": [
+   "https://www.ansa.it/english/news/english_nr_rss.xml",
+   "https://www.ansa.it/sito/ansait_rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "rfa.org": {
+  "ad": "Radio Free Asia",
+  "akislar": [
+   "https://www.rfa.org/english/RSS"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "rferl.org": {
+  "ad": "Radio Free Europe/Radio Liberty",
+  "akislar": [
+   "https://www.rferl.org/api/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "reuters.com": {
+  "ad": "Reuters",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Areuters.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 401",
+  "tarih": "2026-12-15"
+ },
+ "trtworld.com": {
+  "ad": "TRT World",
+  "akislar": [
+   "https://www.trtworld.com/feed/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "jiji.com": {
+  "ad": "Jiji Press",
+  "akislar": [
+   "https://www.jiji.com/rss/ranking.rdf"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "nytimes.com": {
+  "ad": "The New York Times",
+  "akislar": [
+   "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ft.com": {
+  "ad": "Financial Times",
+  "akislar": [
+   "https://www.ft.com/world?format=rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "theguardian.com": {
+  "ad": "The Guardian",
+  "akislar": [
+   "https://www.theguardian.com/world/rss",
+   "https://www.theguardian.com/business/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "politico.com": {
+  "ad": "Politico",
+  "akislar": [
+   "https://rss.politico.com/politics-news.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "economist.com": {
+  "ad": "The Economist",
+  "akislar": [
+   "https://www.economist.com/international/rss.xml",
+   "https://www.economist.com/finance-and-economics/rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "wsj.com": {
+  "ad": "The Wall Street Journal",
+  "akislar": [
+   "https://feeds.content.dowjones.io/public/rss/RSSWorldNews"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "asia.nikkei.com": {
+  "ad": "Nikkei Asia",
+  "akislar": [
+   "https://asia.nikkei.com/rss/feed/nar"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "prensa-latina.cu": {
+  "ad": "Prensa Latina",
+  "akislar": [
+   "https://www.prensa-latina.cu/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "axios.com": {
+  "ad": "Axios",
+  "akislar": [
+   "https://api.axios.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "rt.com": {
+  "ad": "RT",
+  "akislar": [
+   "https://www.rt.com/rss/news/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "semafor.com": {
+  "ad": "Semafor",
+  "akislar": [
+   "https://www.semafor.com/rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "bloomberg.com": {
+  "ad": "Bloomberg",
+  "akislar": [
+   "https://feeds.bloomberg.com/markets/news.rss",
+   "https://feeds.bloomberg.com/politics/news.rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "businessinsider.com": {
+  "ad": "Business Insider",
+  "akislar": [
+   "https://feeds.businessinsider.com/custom/all"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "en.yna.co.kr": {
+  "ad": "Yonhap News",
+  "akislar": [
+   "https://en.yna.co.kr/RSS/news.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "foreignpolicy.com": {
+  "ad": "Foreign Policy",
+  "akislar": [
+   "https://foreignpolicy.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "apnews.com": {
+  "ad": "Associated Press",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aapnews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "ipsnews.net": {
+  "ad": "Inter Press Service",
+  "akislar": [
+   "https://www.ipsnews.net/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "restofworld.org": {
+  "ad": "Rest of World",
+  "akislar": [
+   "https://restofworld.org/feed/latest"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "foreignaffairs.com": {
+  "ad": "Foreign Affairs",
+  "akislar": [
+   "https://www.foreignaffairs.com/rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "theconversation.com": {
+  "ad": "The Conversation",
+  "akislar": [
+   "https://theconversation.com/global/articles.atom"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "jeuneafrique.com": {
+  "ad": "Jeune Afrique",
+  "akislar": [
+   "https://www.jeuneafrique.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "theafricareport.com": {
+  "ad": "The Africa Report",
+  "akislar": [
+   "https://www.theafricareport.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "allafrica.com": {
+  "ad": "AllAfrica",
+  "akislar": [
+   "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "opendemocracy.net": {
+  "ad": "openDemocracy",
+  "akislar": [
+   "https://www.opendemocracy.net/rss/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "middleeasteye.net": {
+  "ad": "Middle East Eye",
+  "akislar": [
+   "https://www.middleeasteye.net/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "telesurtv.net": {
+  "ad": "TeleSUR",
+  "akislar": [
+   "https://www.telesurtv.net/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "al-monitor.com": {
+  "ad": "Al-Monitor",
+  "akislar": [
+   "https://www.al-monitor.com/rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "afp.com": {
+  "ad": "Agence France-Presse",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aafp.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "scmp.com": {
+  "ad": "South China Morning Post",
+  "akislar": [
+   "https://www.scmp.com/rss/91/feed",
+   "https://www.scmp.com/rss/4/feed"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thenationalnews.com": {
+  "ad": "The National",
+  "akislar": [
+   "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sahel-intelligence.com": {
+  "ad": "Sahel Intelligence",
+  "akislar": [
+   "https://sahel-intelligence.com/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "arabnews.com": {
+  "ad": "Arab News",
+  "akislar": [
+   "https://www.arabnews.com/rss.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "aawsat.com": {
+  "ad": "Asharq Al-Awsat",
+  "akislar": [
+   "https://english.aawsat.com/feed"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "politico.eu": {
+  "ad": "Politico Europe",
+  "akislar": [
+   "https://www.politico.eu/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "maghreb-intelligence.com": {
+  "ad": "Maghreb Intelligence",
+  "akislar": [
+   "https://www.maghreb-intelligence.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "euractiv.com": {
+  "ad": "Euractiv",
+  "akislar": [
+   "https://www.euractiv.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "balkaninsight.com": {
+  "ad": "Balkan Insight",
+  "akislar": [
+   "https://balkaninsight.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "euobserver.com": {
+  "ad": "EUobserver",
+  "akislar": [
+   "https://euobserver.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tv5monde.com": {
+  "ad": "TV5MONDE",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Atv5monde.com+when%3A1d&hl=fr&gl=FR&ceid=FR%3Afr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "birn.eu.com": {
+  "ad": "BIRN",
+  "akislar": [
+   "https://birn.eu.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "levant24.com": {
+  "ad": "Levant24",
+  "akislar": [
+   "https://levant24.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thediplomat.com": {
+  "ad": "The Diplomat",
+  "akislar": [
+   "https://thediplomat.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "asiatimes.com": {
+  "ad": "Asia Times",
+  "akislar": [
+   "https://asiatimes.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "wionews.com": {
+  "ad": "WION",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Awionews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "kyivindependent.com": {
+  "ad": "Kyiv Independent",
+  "akislar": [
+   "https://kyivindependent.com/news-archive/rss/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "visegradinsight.eu": {
+  "ad": "Visegrad Insight",
+  "akislar": [
+   "https://visegradinsight.eu/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "english.alarabiya.net": {
+  "ad": "Al Arabiya",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aenglish.alarabiya.net+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "rnz.co.nz/international/pacific-news": {
+  "ad": "RNZ Pacific",
+  "akislar": [
+   "https://www.rnz.co.nz/rss/pacific.xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "washingtonpost.com": {
+  "ad": "The Washington Post",
+  "akislar": [
+   "https://feeds.washingtonpost.com/rss/world"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "newnaratif.com": {
+  "ad": "New Naratif",
+  "akislar": [
+   "https://newnaratif.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "presstv.ir": {
+  "ad": "Press TV",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Apresstv.ir+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "bilinen akış: Bağlantı: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.presstv.ir'. (_ssl.c:1129); ana sayfa: Bağlantı: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.presstv.ir'. (_ssl.c:1129); Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "africacheck.org": {
+  "ad": "Africa Check",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aafricacheck.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "insightcrime.org": {
+  "ad": "InSight Crime",
+  "akislar": [
+   "https://insightcrime.org/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "islandsbusiness.com": {
+  "ad": "Islands Business",
+  "akislar": [
+   "https://islandsbusiness.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "latinamericareports.com": {
+  "ad": "Latin America Reports",
+  "akislar": [
+   "https://latinamericareports.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thenewhumanitarian.org": {
+  "ad": "The New Humanitarian",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Athenewhumanitarian.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "es.mongabay.com": {
+  "ad": "Mongabay Latam",
+  "akislar": [
+   "https://es.mongabay.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "elpais.com/america": {
+  "ad": "El País América",
+  "akislar": [
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "infobae.com": {
+  "ad": "Infobae",
+  "akislar": [
+   "https://www.infobae.com/arc/outboundfeeds/rss/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "icij.org": {
+  "ad": "ICIJ",
+  "akislar": [
+   "https://www.icij.org/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "newarab.com": {
+  "ad": "The New Arab",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anewarab.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "bellingcat.com": {
+  "ad": "Bellingcat",
+  "akislar": [
+   "https://www.bellingcat.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "occrp.org": {
+  "ad": "OCCRP",
+  "akislar": [
+   "https://www.occrp.org/en/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "intellinews.com": {
+  "ad": "bne IntelliNews",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aintellinews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "theintercept.com": {
+  "ad": "The Intercept",
+  "akislar": [
+   "https://theintercept.com/feed/?rss"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "propublica.org": {
+  "ad": "ProPublica",
+  "akislar": [
+   "https://feeds.propublica.org/propublica/main"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "404media.co": {
+  "ad": "404 Media",
+  "akislar": [
+   "https://www.404media.co/rss/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "fullfact.org": {
+  "ad": "Full Fact",
+  "akislar": [
+   "https://fullfact.org/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "eurasianet.org": {
+  "ad": "Eurasianet",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aeurasianet.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "africa-confidential.com": {
+  "ad": "Africa Confidential",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aafrica-confidential.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "defensenews.com": {
+  "ad": "Defense News",
+  "akislar": [
+   "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "breakingdefense.com": {
+  "ad": "Breaking Defense",
+  "akislar": [
+   "https://breakingdefense.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "mekongeye.com": {
+  "ad": "Mekong Eye",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Amekongeye.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 403; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "twz.com": {
+  "ad": "The War Zone",
+  "akislar": [
+   "https://www.twz.com/feed"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "navalnews.com": {
+  "ad": "Naval News",
+  "akislar": [
+   "https://www.navalnews.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "eastasiaforum.org": {
+  "ad": "East Asia Forum",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aeastasiaforum.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "mining.com": {
+  "ad": "Mining.com",
+  "akislar": [
+   "https://www.mining.com/feed/"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thecontinent.org": {
+  "ad": "The Continent",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Athecontinent.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "oilprice.com": {
+  "ad": "OilPrice",
+  "akislar": [
+   "https://oilprice.com/rss/main"
+  ],
+  "yontem": "bilinen",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "africaintelligence.com": {
+  "ad": "Africa Intelligence",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aafricaintelligence.com+when%3A1d&hl=fr&gl=FR&ceid=FR%3Afr"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "africanminingmarket.com": {
+  "ad": "African Mining Market",
+  "akislar": [
+   "https://africanminingmarket.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "edition.cnn.com": {
+  "ad": "CNN International",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aedition.cnn.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: akış eski (14 günden fazla)",
+  "tarih": "2026-12-15"
+ },
+ "capetownetc.com": {
+  "ad": "Cape Town Etc",
+  "akislar": [
+   "https://www.capetownetc.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "marrakech7.com": {
+  "ad": "Marrakech 7",
+  "akislar": [
+   "https://marrakech7.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "english.news.cn": {
+  "ad": "Xinhua",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aenglish.news.cn+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: akış eski (14 günden fazla)",
+  "tarih": "2026-12-15"
+ },
+ "laprunellerdc.info": {
+  "ad": "La Prunelle RDC",
+  "akislar": [
+   "https://laprunellerdc.info/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "brusselstimes.com": {
+  "ad": "Brussels Times",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Abrusselstimes.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "www3.nhk.or.jp/nhkworld": {
+  "ad": "NHK World-Japan",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Awww3.nhk.or.jp%2Fnhkworld+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "dialogo-americas.com": {
+  "ad": "Diálogo Américas",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adialogo-americas.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "airinfoagadez.com": {
+  "ad": "Aïr Info (Agadez)",
+  "akislar": [
+   "https://airinfoagadez.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "puntlandpost.net": {
+  "ad": "Puntland Post",
+  "akislar": [
+   "https://puntlandpost.net/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "factcheck.afp.com": {
+  "ad": "AFP Fact Check",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Afactcheck.afp.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "solacebase.com": {
+  "ad": "SolaceBase (Kano)",
+  "akislar": [
+   "https://solacebase.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "reuters.com/fact-check": {
+  "ad": "Reuters Fact Check",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Areuters.com%2Ffact-check+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 401",
+  "tarih": "2026-12-15"
+ },
+ "bulawayo24.com": {
+  "ad": "Bulawayo24",
+  "akislar": [
+   "https://bulawayo24.com/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sylhetmirror.com": {
+  "ad": "Sylhet Mirror",
+  "akislar": [
+   "https://sylhetmirror.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "northafricapost.com": {
+  "ad": "North Africa Post",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anorthafricapost.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: timeout: The read operation timed out",
+  "tarih": "2026-12-15"
+ },
+ "efe.com": {
+  "ad": "EFE",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aefe.com+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tribunnews.com": {
+  "ad": "Tribunnews (regional network)",
+  "akislar": [
+   "https://www.tribunnews.com/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "somalilandchronicle.com": {
+  "ad": "Somaliland Chronicle",
+  "akislar": [
+   "https://somalilandchronicle.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sowetanlive.co.za": {
+  "ad": "SowetanLIVE",
+  "akislar": [
+   "https://www.sowetanlive.co.za/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "english.kyodonews.net": {
+  "ad": "Kyodo News",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aenglish.kyodonews.net+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 404",
+  "tarih": "2026-12-15"
+ },
+ "batumelebi.net": {
+  "ad": "Batumelebi",
+  "akislar": [
+   "https://batumelebi.ge/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "pacificislandtimes.com": {
+  "ad": "Pacific Island Times",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Apacificislandtimes.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "assamtribune.com": {
+  "ad": "Assam Tribune",
+  "akislar": [
+   "https://assamtribune.com/google_feeds.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "kashmirlife.net": {
+  "ad": "Kashmir Life",
+  "akislar": [
+   "https://kashmirlife.net/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "dpa.com": {
+  "ad": "dpa",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adpa.com+when%3A1d&hl=de&gl=DE&ceid=DE%3Ade"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 308; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "jejusori.net": {
+  "ad": "Jeju Sori",
+  "akislar": [
+   "https://cdn.jejusori.net/rss/gn_rss_allArticle.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "americasquarterly.org": {
+  "ad": "Americas Quarterly",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aamericasquarterly.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "bilinen akış: HTTP 403; sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ },
+ "abc.net.au/pacific": {
+  "ad": "ABC Pacific",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aabc.net.au%2Fpacific+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "lighthousereports.com": {
+  "ad": "Lighthouse Reports",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Alighthousereports.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ },
+ "janes.com": {
+  "ad": "Janes",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ajanes.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "uralskweek.kz": {
+  "ad": "Uralsk Week",
+  "akislar": [
+   "https://feeds.feedburner.com/uralskweek"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "theshillongtimes.com": {
+  "ad": "Shillong Times",
+  "akislar": [
+   "https://theshillongtimes.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "shephardmedia.com": {
+  "ad": "Shephard Media",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ashephardmedia.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "okinawatimes.co.jp": {
+  "ad": "Okinawa Times",
+  "akislar": [
+   "https://www.okinawatimes.co.jp/list/feed/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "pina.com.fj": {
+  "ad": "Pacific Islands News Association",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Apina.com.fj+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ },
+ "dayakdaily.com": {
+  "ad": "DayakDaily",
+  "akislar": [
+   "https://dayakdaily.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "karennews.org": {
+  "ad": "Karen News",
+  "akislar": [
+   "https://karennews.org/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "energyintel.com": {
+  "ad": "Energy Intelligence",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aenergyintel.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ },
+ "chiangraitimes.com": {
+  "ad": "Chiang Rai Times",
+  "akislar": [
+   "https://www.chiangraitimes.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thebalochistanpost.net": {
+  "ad": "The Balochistan Post",
+  "akislar": [
+   "https://thebalochistanpost.net/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "forbiddenstories.org": {
+  "ad": "Forbidden Stories",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aforbiddenstories.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "sayfadaki akışlar geçersiz; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "bursahakimiyet.com.tr": {
+  "ad": "Bursa Hakimiyet",
+  "akislar": [
+   "https://www.bursahakimiyet.com.tr/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "61saat.com": {
+  "ad": "61saat (Trabzon)",
+  "akislar": [
+   "https://www.61saat.com/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "izgazete.net": {
+  "ad": "İz Gazete (İzmir)",
+  "akislar": [
+   "https://www.izgazete.net/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "argusmedia.com": {
+  "ad": "Argus Media",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aargusmedia.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "humanglemedia.com": {
+  "ad": "HumAngle (NE Nigeria)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ahumanglemedia.com+when%3A1d&hl=en-NG&gl=NG&ceid=NG%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 429; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "adenalghad.net": {
+  "ad": "Aden Al Ghad",
+  "akislar": [
+   "https://www.adngad.net/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "chronicle.co.zw": {
+  "ad": "Chronicle (Bulawayo)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Achronicle.co.zw+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 403; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "coastweek.com": {
+  "ad": "Coastweek",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Acoastweek.com+when%3A1d&hl=en-KE&gl=KE&ceid=KE%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 526; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "abendblatt.de": {
+  "ad": "Hamburger Abendblatt",
+  "akislar": [
+   "https://www.abendblatt.de/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "berliner-zeitung.de": {
+  "ad": "Berliner Zeitung",
+  "akislar": [
+   "https://www.berliner-zeitung.de/feed.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tkg.af": {
+  "ad": "Radio Killid",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Atkg.af+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "ksta.de": {
+  "ad": "Kölner Stadt-Anzeiger",
+  "akislar": [
+   "https://feed.ksta.de/feed/rss/index.rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ruhrnachrichten.de": {
+  "ad": "Ruhr Nachrichten",
+  "akislar": [
+   "https://www.ruhrnachrichten.de/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tt.com": {
+  "ad": "Tiroler Tageszeitung",
+  "akislar": [
+   "https://www.tt.com/rss/news.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "mindanews.com": {
+  "ad": "MindaNews",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Amindanews.com+when%3A1d&hl=en-PH&gl=PH&ceid=PH%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "bruzz.be": {
+  "ad": "BRUZZ",
+  "akislar": [
+   "https://www.bruzz.be/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "birminghammail.co.uk": {
+  "ad": "Birmingham Live",
+  "akislar": [
+   "https://www.birminghammail.co.uk/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "basnews.com": {
+  "ad": "BasNews (Kurdistan)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Abasnews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "bristolpost.co.uk": {
+  "ad": "Bristol Live",
+  "akislar": [
+   "https://www.bristolpost.co.uk/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "liverpoolecho.co.uk": {
+  "ad": "Liverpool Echo",
+  "akislar": [
+   "https://www.liverpoolecho.co.uk/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "manchestereveningnews.co.uk": {
+  "ad": "Manchester Evening News",
+  "akislar": [
+   "https://www.manchestereveningnews.co.uk/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sunstar.com.ph": {
+  "ad": "SunStar (regional network)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Asunstar.com.ph+when%3A1d&hl=en-PH&gl=PH&ceid=PH%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "walesonline.co.uk": {
+  "ad": "WalesOnline",
+  "akislar": [
+   "https://www.walesonline.co.uk/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "arirang.com": {
+  "ad": "Arirang News",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aarirang.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "darfur24.com": {
+  "ad": "Darfur24",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adarfur24.com+when%3A1d&hl=ar&gl=AE&ceid=AE%3Aar"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: timeout: The read operation timed out",
+  "tarih": "2026-12-15"
+ },
+ "janoubia.com": {
+  "ad": "Janoubia (South Lebanon)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ajanoubia.com+when%3A1d&hl=ar&gl=AE&ceid=AE%3Aar"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "theborneopost.com": {
+  "ad": "Borneo Post",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Atheborneopost.com+when%3A1d&hl=en-MY&gl=MY&ceid=MY%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "tartu.postimees.ee": {
+  "ad": "Tartu Postimees",
+  "akislar": [
+   "https://tartu.postimees.ee/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "nordjyske.dk": {
+  "ad": "Nordjyske",
+  "akislar": [
+   "https://nordjyske.dk/rss/nyheder"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thenewsminute.com": {
+  "ad": "The News Minute (South India)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Athenewsminute.com+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "shannews.org": {
+  "ad": "Shan Herald",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ashannews.org+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "ts.fi": {
+  "ad": "Turun Sanomat",
+  "akislar": [
+   "https://www.ts.fi/rss.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ladepeche.fr": {
+  "ad": "La Dépêche",
+  "akislar": [
+   "https://www.ladepeche.fr/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ryukyushimpo.jp": {
+  "ad": "Ryukyu Shimpo",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aryukyushimpo.jp+when%3A1d&hl=ja&gl=JP&ceid=JP%3Aja"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 405",
+  "tarih": "2026-12-15"
+ },
+ "hokkaido-np.co.jp": {
+  "ad": "Hokkaido Shimbun",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ahokkaido-np.co.jp+when%3A1d&hl=ja&gl=JP&ceid=JP%3Aja"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "omroepbrabant.nl": {
+  "ad": "Omroep Brabant",
+  "akislar": [
+   "https://www.omroepbrabant.nl/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "hawarnews.com": {
+  "ad": "Hawar News Agency",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ahawarnews.com+when%3A1d&hl=ar&gl=AE&ceid=AE%3Aar"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: Bağlantı: [Errno 54] Connection reset by peer",
+  "tarih": "2026-12-15"
+ },
+ "france3-regions.francetvinfo.fr": {
+  "ad": "France 3 Régions",
+  "akislar": [
+   "https://france3-regions.francetvinfo.fr/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "rtvnoord.nl": {
+  "ad": "RTV Noord",
+  "akislar": [
+   "https://www.rtvnoord.nl/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "glas-slavonije.hr": {
+  "ad": "Glas Slavonije",
+  "akislar": [
+   "https://www.glas-slavonije.hr/rss.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thephuketnews.com": {
+  "ad": "Phuket News",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Athephuketnews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "corkbeo.ie": {
+  "ad": "Cork Beo",
+  "akislar": [
+   "https://www.corkbeo.ie/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "dublininquirer.com": {
+  "ad": "Dublin Inquirer",
+  "akislar": [
+   "https://www.dublininquirer.com/latest/rss/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "donegaldaily.com": {
+  "ad": "Donegal Daily",
+  "akislar": [
+   "https://www.donegaldaily.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "diariodesevilla.es": {
+  "ad": "Diario de Sevilla",
+  "akislar": [
+   "https://www.diariodesevilla.es/rss/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "deccanherald.com": {
+  "ad": "Deccan Herald (Karnataka)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adeccanherald.com+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: Bağlantı: timed out",
+  "tarih": "2026-12-15"
+ },
+ "elcorreo.com": {
+  "ad": "El Correo",
+  "akislar": [
+   "https://www.elcorreo.com/rss/2.0/?section="
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sydsvenskan.se": {
+  "ad": "Sydsvenskan",
+  "akislar": [
+   "https://www.sydsvenskan.se/feeds/feed.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "hanoitimes.vn": {
+  "ad": "Hanoi Times",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ahanoitimes.vn+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 401; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "gp.se": {
+  "ad": "Göteborgs-Posten",
+  "akislar": [
+   "https://www.gp.se/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "lavozdegalicia.es": {
+  "ad": "La Voz de Galicia",
+  "akislar": [
+   "https://www.lavozdegalicia.es/index.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sharjah24.ae": {
+  "ad": "Sharjah24",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Asharjah24.ae+when%3A1d&hl=ar&gl=AE&ceid=AE%3Aar"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ilmattino.it": {
+  "ad": "Il Mattino (Naples)",
+  "akislar": [
+   "https://www.ilmattino.it/rss/home.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "gazzettadelsud.it": {
+  "ad": "Gazzetta del Sud",
+  "akislar": [
+   "https://gazzettadelsud.it/upload/assets/rss/producer-nazionale-homepage.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ilmessaggero.it": {
+  "ad": "Il Messaggero (Rome)",
+  "akislar": [
+   "https://www.ilmessaggero.it/rss/home.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "kachinnews.com": {
+  "ad": "Kachin News Group",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akachinnews.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "sayfadaki akışlar geçersiz; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "akureyri.net": {
+  "ad": "Akureyri.net",
+  "akislar": [
+   "https://www.akureyri.net/is/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "gorod.lv": {
+  "ad": "Gorod.lv (Daugavpils)",
+  "akislar": [
+   "https://www.gorod.lv/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "gva.be": {
+  "ad": "Gazet van Antwerpen",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Agva.be+when%3A1d&hl=nl&gl=BE&ceid=BE%3Anl"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "belfasttelegraph.co.uk": {
+  "ad": "Belfast Telegraph",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Abelfasttelegraph.co.uk+when%3A1d&hl=en-GB&gl=GB&ceid=GB%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "debreciner.hu": {
+  "ad": "Debreciner",
+  "akislar": [
+   "https://debreciner.hu/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "scotsman.com": {
+  "ad": "The Scotsman",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ascotsman.com+when%3A1d&hl=en-GB&gl=GB&ceid=GB%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "south24.net": {
+  "ad": "South24 Center",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Asouth24.net+when%3A1d&hl=ar&gl=AE&ceid=AE%3Aar"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "6yka.com": {
+  "ad": "Buka (Banja Luka)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3A6yka.com+when%3A1d&hl=sr&gl=RS&ceid=RS%3Asr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "bt.no": {
+  "ad": "Bergens Tidende",
+  "akislar": [
+   "https://www.bt.no/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "gozonews.com": {
+  "ad": "Gozo News",
+  "akislar": [
+   "https://gozonews.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "nezavisne.com": {
+  "ad": "Nezavisne Novine",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anezavisne.com+when%3A1d&hl=sr&gl=RS&ceid=RS%3Asr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "aftenbladet.no": {
+  "ad": "Stavanger Aftenblad",
+  "akislar": [
+   "https://www.aftenbladet.no/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "kleinezeitung.at": {
+  "ad": "Kleine Zeitung",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akleinezeitung.at+when%3A1d&hl=de&gl=AT&ceid=AT%3Ade"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 503",
+  "tarih": "2026-12-15"
+ },
+ "acorianooriental.pt": {
+  "ad": "Açoriano Oriental",
+  "akislar": [
+   "https://www.acorianooriental.pt/feed/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "marica.bg": {
+  "ad": "Marica (Plovdiv)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Amarica.bg+when%3A1d&hl=bg&gl=BG&ceid=BG%3Abg"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "cluj24.ro": {
+  "ad": "Cluj24",
+  "akislar": [
+   "https://cluj24.ro/feed"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "lavoixdunord.fr": {
+  "ad": "La Voix du Nord",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Alavoixdunord.fr+when%3A1d&hl=fr&gl=FR&ceid=FR%3Afr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "74.ru": {
+  "ad": "74.ru (Chelyabinsk)",
+  "akislar": [
+   "https://74.ru/rss-feeds/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ouest-france.fr": {
+  "ad": "Ouest-France",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aouest-france.fr+when%3A1d&hl=fr&gl=FR&ceid=FR%3Afr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "slobodnadalmacija.hr": {
+  "ad": "Slobodna Dalmacija",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aslobodnadalmacija.hr+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 403; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "fontanka.ru": {
+  "ad": "Fontanka (St Petersburg)",
+  "akislar": [
+   "https://fontanka.ru/rss-feeds/rss.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "at5.nl": {
+  "ad": "AT5 (Amsterdam)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aat5.nl+when%3A1d&hl=nl&gl=NL&ceid=NL%3Anl"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "balipost.com": {
+  "ad": "Bali Post",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Abalipost.com+when%3A1d&hl=id&gl=ID&ceid=ID%3Aid"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "primorske.si": {
+  "ad": "Primorske novice",
+  "akislar": [
+   "https://www.primorske.si/rss.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "lapinkansa.fi": {
+  "ad": "Lapin Kansa",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Alapinkansa.fi+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "dumskaya.net": {
+  "ad": "Dumskaya (Odesa)",
+  "akislar": [
+   "https://dumskaya.net/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "cretalive.gr": {
+  "ad": "CretaLive",
+  "akislar": [
+   "https://www.cretalive.gr/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "kibrispostasi.com": {
+  "ad": "Kıbrıs Postası",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akibrispostasi.com+when%3A1d&hl=tr&gl=TR&ceid=TR%3Atr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "elperiodico.com": {
+  "ad": "El Periódico",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aelperiodico.com+when%3A1d&hl=es&gl=ES&ceid=ES%3Aes"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "liepajniekiem.lv": {
+  "ad": "Liepajniekiem",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aliepajniekiem.lv+when%3A1d&hl=lv&gl=LV&ceid=LV%3Alv"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "kauno.diena.lt": {
+  "ad": "Kauno Diena",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akauno.diena.lt+when%3A1d&hl=lt&gl=LT&ceid=LT%3Alt"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "klaipeda.diena.lt": {
+  "ad": "Klaipėda",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aklaipeda.diena.lt+when%3A1d&hl=lt&gl=LT&ceid=LT%3Alt"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "civilbeat.org": {
+  "ad": "Honolulu Civil Beat",
+  "akislar": [
+   "https://www.civilbeat.org/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "latimes.com": {
+  "ad": "Los Angeles Times",
+  "akislar": [
+   "https://www.latimes.com/index.rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "shine.cn": {
+  "ad": "Shanghai Daily",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ashine.cn+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "nokta.md": {
+  "ad": "Nokta (Gagauzia)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anokta.md+when%3A1d&hl=ru&gl=RU&ceid=RU%3Aru"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "radiokotor.info": {
+  "ad": "Radio Kotor",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aradiokotor.info+when%3A1d&hl=sr&gl=RS&ceid=RS%3Asr"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "texastribune.org": {
+  "ad": "The Texas Tribune",
+  "akislar": [
+   "https://www.texastribune.org/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "24heures.ch": {
+  "ad": "24 heures (Vaud)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3A24heures.ch+when%3A1d&hl=fr&gl=CH&ceid=CH%3Afr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 302",
+  "tarih": "2026-12-15"
+ },
+ "eltribuno.com": {
+  "ad": "El Tribuno (Salta)",
+  "akislar": [
+   "https://www.eltribuno.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "tdg.ch": {
+  "ad": "Tribune de Genève",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Atdg.ch+when%3A1d&hl=fr&gl=CH&ceid=CH%3Afr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 302",
+  "tarih": "2026-12-15"
+ },
+ "bostonglobe.com": {
+  "ad": "Boston Globe",
+  "akislar": [
+   "https://www.bostonglobe.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "dziennikzachodni.pl": {
+  "ad": "Dziennik Zachodni",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adziennikzachodni.pl+when%3A1d&hl=pl&gl=PL&ceid=PL%3Apl"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "gazetakrakowska.pl": {
+  "ad": "Gazeta Krakowska",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Agazetakrakowska.pl+when%3A1d&hl=pl&gl=PL&ceid=PL%3Apl"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "szeged.hu": {
+  "ad": "Szeged.hu",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aszeged.hu+when%3A1d&hl=hu&gl=HU&ceid=HU%3Ahu"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "elmercurio.com.ec": {
+  "ad": "El Mercurio (Cuenca)",
+  "akislar": [
+   "https://elmercurio.com.ec/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "nordlys.no": {
+  "ad": "Nordlys",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anordlys.no+when%3A1d&hl=no&gl=NO&ceid=NO%3Ano"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "prensacomunitaria.org": {
+  "ad": "Prensa Comunitaria",
+  "akislar": [
+   "https://prensacomunitaria.org/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ziaruldeiasi.ro": {
+  "ad": "Ziarul de Iași",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aziaruldeiasi.ro+when%3A1d&hl=ro&gl=RO&ceid=RO%3Aro"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "halifaxexaminer.ca": {
+  "ad": "Halifax Examiner",
+  "akislar": [
+   "https://www.halifaxexaminer.ca/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "jm-madeira.pt": {
+  "ad": "Jornal da Madeira",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ajm-madeira.pt+when%3A1d&hl=pt-PT&gl=PT&ceid=PT%3Apt-150"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "e1.ru": {
+  "ad": "E1.ru (Yekaterinburg)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ae1.ru+when%3A1d&hl=ru&gl=RU&ceid=RU%3Aru"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "radioprogresohn.net": {
+  "ad": "Radio Progreso",
+  "akislar": [
+   "https://www.radioprogresohn.net/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "nunatsiaq.com": {
+  "ad": "Nunatsiaq News",
+  "akislar": [
+   "https://nunatsiaq.com/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "korzar.sme.sk": {
+  "ad": "Korzár (Košice)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akorzar.sme.sk+when%3A1d&hl=sk&gl=SK&ceid=SK%3Ask"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "juznevesti.com": {
+  "ad": "Južne vesti",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ajuznevesti.com+when%3A1d&hl=sr&gl=RS&ceid=RS%3Asr"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "brnensky.denik.cz": {
+  "ad": "Brněnský deník",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Abrnensky.denik.cz+when%3A1d&hl=cs&gl=CZ&ceid=CZ%3Acs"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "alaskabeacon.com": {
+  "ad": "Alaska Beacon",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aalaskabeacon.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "elnorte.com": {
+  "ad": "El Norte (Monterrey)",
+  "akislar": [
+   "https://www.elnorte.com/rss/portada.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "elpais.com.co": {
+  "ad": "El País (Cali)",
+  "akislar": [
+   "https://www.elpais.com.co/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "021.rs": {
+  "ad": "021.rs (Novi Sad)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3A021.rs+when%3A1d&hl=sr&gl=RS&ceid=RS%3Asr"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "zetatijuana.com": {
+  "ad": "Zeta (Tijuana)",
+  "akislar": [
+   "https://zetatijuana.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "diariocorreo.pe": {
+  "ad": "Diario Correo",
+  "akislar": [
+   "https://diariocorreo.pe/arcio/rss/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "chicagotribune.com": {
+  "ad": "Chicago Tribune",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Achicagotribune.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "elbuho.pe": {
+  "ad": "El Búho (Arequipa)",
+  "akislar": [
+   "https://elbuho.pe/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "eltelegrafo.com": {
+  "ad": "El Telégrafo (Paysandú)",
+  "akislar": [
+   "https://www.eltelegrafo.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thesaigontimes.vn": {
+  "ad": "Saigon Times",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Athesaigontimes.vn+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "correodelcaroni.com": {
+  "ad": "Correo del Caroní",
+  "akislar": [
+   "https://correodelcaroni.com/feed/"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "vanguardia.com": {
+  "ad": "Vanguardia (Santander)",
+  "akislar": [
+   "https://www.vanguardia.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "ajc.com": {
+  "ad": "Atlanta Journal-Constitution",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aajc.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "elheraldo.co": {
+  "ad": "El Heraldo (Barranquilla)",
+  "akislar": [
+   "https://www.elheraldo.co/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "brisbanetimes.com.au": {
+  "ad": "Brisbane Times",
+  "akislar": [
+   "https://www.brisbanetimes.com.au/rss/feed.xml"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "seattletimes.com": {
+  "ad": "Seattle Times",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aseattletimes.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "odt.co.nz": {
+  "ad": "Otago Daily Times",
+  "akislar": [
+   "https://www.odt.co.nz/sitemaps/odt/rss"
+  ],
+  "yontem": "sayfa",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thewest.com.au": {
+  "ad": "The West Australian",
+  "akislar": [
+   "https://thewest.com.au/feed/"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "canberratimes.com.au": {
+  "ad": "Canberra Times",
+  "akislar": [
+   "https://www.canberratimes.com.au/rss.xml"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "sfchronicle.com": {
+  "ad": "San Francisco Chronicle",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Asfchronicle.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "thepress.co.nz": {
+  "ad": "The Press (Christchurch)",
+  "akislar": [
+   "https://www.thepress.co.nz/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "waikatotimes.co.nz": {
+  "ad": "Waikato Times",
+  "akislar": [
+   "https://www.waikatotimes.co.nz/rss"
+  ],
+  "yontem": "yol",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "lacapital.com.ar": {
+  "ad": "La Capital (Rosario)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Alacapital.com.ar+when%3A1d&hl=es-419&gl=AR&ceid=AR%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "lavoz.com.ar": {
+  "ad": "La Voz del Interior (Córdoba)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Alavoz.com.ar+when%3A1d&hl=es-419&gl=AR&ceid=AR%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "miamiherald.com": {
+  "ad": "Miami Herald",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Amiamiherald.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: timeout: The read operation timed out",
+  "tarih": "2026-12-15"
+ },
+ "correodelsur.com": {
+  "ad": "Correo del Sur (Sucre)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Acorreodelsur.com+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "diariodepernambuco.com.br": {
+  "ad": "Diário de Pernambuco",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adiariodepernambuco.com.br+when%3A1d&hl=pt-BR&gl=BR&ceid=BR%3Apt-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "opovo.com.br": {
+  "ad": "O Povo (Ceará)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aopovo.com.br+when%3A1d&hl=pt-BR&gl=BR&ceid=BR%3Apt-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "expreso.ec": {
+  "ad": "Expreso (Guayaquil)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aexpreso.ec+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ },
+ "el-carabobeno.com": {
+  "ad": "El Carabobeño",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Ael-carabobeno.com+when%3A1d&hl=es-419&gl=VE&ceid=VE%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "diarioelsur.cl": {
+  "ad": "Diario El Sur",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Adiarioelsur.cl+when%3A1d&hl=es-419&gl=CL&ceid=CL%3Aes-419"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: Bağlantı: [Errno 61] Connection refused; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "ntnews.com.au": {
+  "ad": "NT News",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Antnews.com.au+when%3A1d&hl=en-AU&gl=AU&ceid=AU%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "correiobraziliense.com.br": {
+  "ad": "Correio Braziliense",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Acorreiobraziliense.com.br+when%3A1d&hl=pt-BR&gl=BR&ceid=BR%3Apt-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "gauchazh.clicrbs.com.br": {
+  "ad": "GZH (Rio Grande do Sul)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Agauchazh.clicrbs.com.br+when%3A1d&hl=pt-BR&gl=BR&ceid=BR%3Apt-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "kaselehliepress.com": {
+  "ad": "Kaselehlie Press (Pohnpei)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Akaselehliepress.com+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: Bağlantı: [Errno 8] nodename nor servname provided, or not known; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "montrealgazette.com": {
+  "ad": "Montreal Gazette",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Amontrealgazette.com+when%3A1d&hl=en-CA&gl=CA&ceid=CA%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "vancouversun.com": {
+  "ad": "Vancouver Sun",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Avancouversun.com+when%3A1d&hl=en-CA&gl=CA&ceid=CA%3Aen"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "periodismoinvestigativo.com": {
+  "ad": "Centro de Periodismo Investigativo",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aperiodismoinvestigativo.com+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "ana sayfa: HTTP 403",
+  "tarih": "2026-12-15"
+ },
+ "noroeste.com.mx": {
+  "ad": "Noroeste (Sinaloa)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Anoroeste.com.mx+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "stiften.dk": {
+  "ad": "Aarhus Stiftstidende",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Astiften.dk+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen"
+  ],
+  "yontem": "gn-bos",
+  "not": "Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "elcolombiano.com": {
+  "ad": "El Colombiano (Medellín)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aelcolombiano.com+when%3A1d&hl=es-419&gl=CO&ceid=CO%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "estrellavalpo.cl": {
+  "ad": "La Estrella de Valparaíso",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aestrellavalpo.cl+when%3A1d&hl=es-419&gl=CL&ceid=CL%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "",
+  "tarih": "2026-12-15"
+ },
+ "emsahara.com": {
+  "ad": "Equipe Media",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aemsahara.com+when%3A1d&hl=es-419&gl=MX&ceid=MX%3Aes-419"
+  ],
+  "yontem": "gn-bos",
+  "not": "ana sayfa: HTTP 410; Google Haberler'de son 24 saatte haber yok",
+  "tarih": "2026-12-15"
+ },
+ "periodico26.cu": {
+  "ad": "Periódico 26 (Las Tunas)",
+  "akislar": [
+   "https://news.google.com/rss/search?q=site%3Aperiodico26.cu+when%3A1d&hl=es-419&gl=CU&ceid=CU%3Aes-419"
+  ],
+  "yontem": "gn",
+  "not": "sayfadaki akışlar geçersiz",
+  "tarih": "2026-12-15"
+ }
+}

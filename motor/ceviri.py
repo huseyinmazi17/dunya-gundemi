@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""Başlık ve özetleri Türkçeye çevirir.
+
+İki motor vardır:
+1. Google Çeviri'nin ücretsiz web uç noktası: hızlıdır (tek istekte ~90 başlık) ama zaman zaman
+   istek sınırı koyar (HTTP 429). Sınır gelince o taramada bir daha denenmez.
+2. Apple Çeviri: macOS'un cihaz üstündeki çeviri modelleri. motor/cevirmen.swift ilk kullanımda
+   derlenir (veri/bin/cevirmen). İnternet, hesap veya istek sınırı yoktur ama yavaştır (saniyede ~1-2
+   başlık); bu yüzden metinler önem sırasıyla verilir ve her taramaya bir süre bütçesi tanınır.
+
+"otomatik" kipte önce Google denenir, kalanlar Apple ile çevrilir. Her çeviri veri/ceviri_onbellek.json
+içinde saklanır; aynı metin bir daha çevrilmez. Çevrilemeyenler özgün dilde gösterilir ve sonraki
+taramada yeniden denenir.
+"""
+from __future__ import annotations
+
+import json
+import queue
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import timedelta
+from pathlib import Path
+
+from ortak import UA, VERI, _SSL, json_oku, json_yaz, log, ozet_kimlik, simdi
+
+UC = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t"
+ONBELLEK = VERI / "ceviri_onbellek.json"
+AZAMI_KARAKTER = 4800
+AZAMI_SATIR = 90
+SWIFT_KAYNAK = Path(__file__).with_name("cevirmen.swift")
+SWIFT_IKILI = VERI / "bin" / "cevirmen"
+
+
+class Cevirmen:
+    def __init__(self, etkin: bool = True, istek_butcesi: int = 400, bekleme: float = 1.0,
+                 motor: str = "otomatik"):
+        self.etkin = etkin
+        self.motor = motor if motor in ("otomatik", "apple", "google") else "otomatik"
+        self.butce = istek_butcesi
+        self.bekleme = bekleme
+        self.istek = 0
+        self.cevrilen = 0
+        self.apple_cevrilen = 0
+        self.apple_not = ""
+        self.apple_kalan = 0
+        self.durdu = ""
+        self._beklendi = False
+        self._apple_ikili = None  # None: henüz denenmedi, False: kullanılamıyor
+        self.onbellek: dict = json_oku(ONBELLEK, {}) or {}
+        self._bugun = simdi().strftime("%Y-%m-%d")
+
+    # ------------------------------------------------------------ önbellek
+    @staticmethod
+    def _anahtar(metin: str) -> str:
+        return ozet_kimlik(metin, 20)
+
+    def al(self, metin: str):
+        kayit = self.onbellek.get(self._anahtar(metin))
+        if kayit:
+            kayit[1] = self._bugun  # son kullanım
+            return kayit[0]
+        return None
+
+    def _koy(self, kaynak: str, ceviri: str) -> None:
+        self.onbellek[self._anahtar(kaynak)] = [ceviri.strip(), self._bugun]
+        self.cevrilen += 1
+
+    def kaydet(self, saklama_gun: int = 10) -> None:
+        sinir = (simdi() - timedelta(days=saklama_gun)).strftime("%Y-%m-%d")
+        self.onbellek = {k: v for k, v in self.onbellek.items() if v[1] >= sinir}
+        json_yaz(ONBELLEK, self.onbellek)
+
+    def _bekleyenler(self, metinler, ipuclari):
+        gorulen, bekleyen, ipucu = set(), [], {}
+        for i, m in enumerate(metinler):
+            m = (m or "").replace("\n", " ").strip()
+            if not m or m in gorulen or self._anahtar(m) in self.onbellek:
+                continue
+            gorulen.add(m)
+            bekleyen.append(m)
+            if ipuclari and i < len(ipuclari) and ipuclari[i]:
+                ipucu[m] = ipuclari[i]
+        return bekleyen, ipucu
+
+    # ------------------------------------------------------------ Google (web)
+    def _istek(self, satirlar: list[str]):
+        if self.durdu or self.istek >= self.butce:
+            if not self.durdu:
+                self.durdu = "bu çalıştırmanın Google çeviri istek sınırına ulaşıldı"
+            return None
+        govde = urllib.parse.urlencode({"q": "\n".join(satirlar)}).encode("utf-8")
+        istek = urllib.request.Request(UC, data=govde, headers={
+            "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        self.istek += 1
+        try:
+            with urllib.request.urlopen(istek, timeout=25, context=_SSL) as y:
+                ham = y.read()
+            j = json.loads(ham.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            # Apple yedeği yoksa hız sınırında bir kez bekleyip yeniden dene
+            if e.code == 429 and not self._beklendi and not self._apple_hazirla():
+                self._beklendi = True
+                log("Google çeviri hız sınırı bildirdi; 60 sn bekleniyor…")
+                time.sleep(60)
+                self.istek -= 1
+                return self._istek(satirlar)
+            self.durdu = f"Google çeviri ucu istek sınırında (HTTP {e.code})"
+            log("Google çevirisi durduruldu:", e)
+            return None
+        except Exception as e:
+            self.durdu = f"Google çeviri ucu yanıt vermedi ({type(e).__name__})"
+            log("Google çevirisi durduruldu:", e)
+            return None
+        finally:
+            time.sleep(self.bekleme)
+        if not j or not isinstance(j[0], list):
+            return None
+        metin = "".join(p[0] for p in j[0] if p and isinstance(p[0], str))
+        parcalar = metin.split("\n")
+        if len(parcalar) != len(satirlar):
+            return False  # satır sayısı tutmadı: parçalayıp yeniden dene
+        return [p.strip() for p in parcalar]
+
+    def _gonder(self, satirlar: list[str], derinlik: int = 0) -> None:
+        sonuc = self._istek(satirlar)
+        if sonuc is None:
+            return
+        if sonuc is False:
+            if len(satirlar) == 1 or derinlik > 4:
+                return
+            orta = len(satirlar) // 2
+            self._gonder(satirlar[:orta], derinlik + 1)
+            self._gonder(satirlar[orta:], derinlik + 1)
+            return
+        for kaynak, ceviri in zip(satirlar, sonuc):
+            if ceviri:
+                self._koy(kaynak, ceviri)
+        if self.istek % 10 == 0:  # yarıda kesilirse emek kaybolmasın
+            json_yaz(ONBELLEK, self.onbellek)
+
+    def _google(self, bekleyen: list[str]) -> None:
+        paket, boyut = [], 0
+        for m in bekleyen:
+            if paket and (boyut + len(m) > AZAMI_KARAKTER or len(paket) >= AZAMI_SATIR):
+                self._gonder(paket)
+                paket, boyut = [], 0
+                if self.durdu:
+                    return
+            paket.append(m)
+            boyut += len(m) + 1
+        if paket and not self.durdu:
+            self._gonder(paket)
+
+    # ------------------------------------------------------------ Apple (cihaz üstü)
+    def _apple_hazirla(self):
+        if self._apple_ikili is not None:
+            return self._apple_ikili
+        self._apple_ikili = False
+        if self.motor == "google" or sys.platform != "darwin" or not SWIFT_KAYNAK.exists():
+            return False
+        try:
+            if not SWIFT_IKILI.exists() or SWIFT_IKILI.stat().st_mtime < SWIFT_KAYNAK.stat().st_mtime:
+                SWIFT_IKILI.parent.mkdir(parents=True, exist_ok=True)
+                log("Apple çeviri yardımcısı derleniyor…")
+                r = subprocess.run(["/usr/bin/xcrun", "swiftc", "-O", "-parse-as-library", "-o", str(SWIFT_IKILI),
+                                    str(SWIFT_KAYNAK)], capture_output=True, text=True, timeout=600)
+                if r.returncode != 0:
+                    self.apple_not = "Apple çeviri yardımcısı derlenemedi (Xcode komut satırı araçları gerekli)"
+                    log(self.apple_not + ":", (r.stderr or "")[-300:])
+                    return False
+            self._apple_ikili = SWIFT_IKILI
+        except Exception as e:
+            self.apple_not = f"Apple çevirisi kullanılamadı ({type(e).__name__})"
+            log(self.apple_not, e)
+        return self._apple_ikili
+
+    def _apple(self, bekleyen: list[str], ipucu: dict, sure: float) -> None:
+        ikili = self._apple_hazirla()
+        self.apple_kalan = len(bekleyen) if ikili else 0
+        if not ikili or not bekleyen or sure <= 0:
+            return
+        girdi = json.dumps({"hedef": "tr", "metinler": [{"m": m, "d": ipucu.get(m, "")} for m in bekleyen]},
+                           ensure_ascii=False).encode("utf-8")
+        # Duvar saati: Mac uyuyunca monotonik saat durur; bütçe uykuda bitmez ve tarama asılı kalırdı.
+        bitis = time.time() + sure
+        try:
+            surec = subprocess.Popen([str(ikili)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL)
+        except Exception as e:
+            self.apple_not = f"Apple çevirisi başlatılamadı ({type(e).__name__})"
+            log(self.apple_not, e)
+            return
+        kuyruk: queue.Queue = queue.Queue()
+
+        def besle():
+            try:
+                surec.stdin.write(girdi)
+                surec.stdin.close()
+            except Exception:
+                pass
+
+        def oku():
+            for satir in surec.stdout:
+                kuyruk.put(satir)
+            kuyruk.put(None)
+
+        threading.Thread(target=besle, daemon=True).start()
+        threading.Thread(target=oku, daemon=True).start()
+        cevrilen, diller, son_kayit, bitti = 0, {}, time.time(), False
+        while True:
+            kalan = bitis - time.time()
+            if kalan <= 0:
+                break
+            try:
+                satir = kuyruk.get(timeout=min(kalan, 5))
+            except queue.Empty:
+                continue
+            if satir is None:
+                bitti = True
+                break
+            try:
+                j = json.loads(satir)
+            except ValueError:
+                continue
+            if "i" in j and 0 <= j["i"] < len(bekleyen) and j.get("c"):
+                self._koy(bekleyen[j["i"]], j["c"])
+                cevrilen += 1
+            elif "diller" in j:
+                diller = j["diller"]
+            if time.time() - son_kayit > 60:  # yarıda kesilirse emek kaybolmasın
+                json_yaz(ONBELLEK, self.onbellek)
+                son_kayit = time.time()
+        if surec.poll() is None:
+            surec.terminate()
+            try:
+                surec.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                surec.kill()
+        self.apple_cevrilen += cevrilen
+        self.apple_kalan = sum(1 for m in bekleyen if self._anahtar(m) not in self.onbellek)
+        json_yaz(ONBELLEK, self.onbellek)
+        log(f"Apple çevirisi: {cevrilen}/{len(bekleyen)} metin" + ("" if bitti else " (süre bütçesi doldu)") +
+            ("; diller: " + ", ".join(f"{k}={v}" for k, v in sorted(diller.items())) if diller else ""))
+        eksik = sorted(k for k, v in diller.items() if v.startswith("indirilmemis"))
+        if eksik:
+            self.apple_not = ("Mac'te indirilmemiş çeviri dilleri: " + ", ".join(eksik) +
+                              " (Sistem Ayarları › Genel › Dil ve Bölge › Çeviri Dilleri)")
+
+    # ------------------------------------------------------------ dışa açık
+    def cevir(self, metinler: list[str], ipuclari: list[str] | None = None, *,
+              google: bool = True, apple_sure: float = 0) -> None:
+        """Önbellekte olmayan metinleri çevirir; sonuçlar önbelleğe yazılır.
+
+        metinler önem sırasıyla verilmelidir. ipuclari: her metnin kaynağının varsayılan dili (ör. "en").
+        google: Google ucu denensin mi. apple_sure: Apple çevirisine tanınan en fazla süre (sn)."""
+        if not self.etkin:
+            return
+        bekleyen, ipucu = self._bekleyenler(metinler, ipuclari)
+        if bekleyen and google and self.motor != "apple" and not self.durdu:
+            self._google(bekleyen)
+            bekleyen = [m for m in bekleyen if self._anahtar(m) not in self.onbellek]
+        if bekleyen and self.motor != "google" and apple_sure > 0:
+            self._apple(bekleyen, ipucu, apple_sure)
+        json_yaz(ONBELLEK, self.onbellek)

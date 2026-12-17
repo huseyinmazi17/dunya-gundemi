@@ -1,0 +1,13 @@
+{
+  "pencere_saat": 24,
+  "ceviri": true,
+  "ceviri_motoru": "google",
+  "ceviri_sure_dk": 0,
+  "ceviri_istek_siniri": 450,
+  "ozet_cevirisi_olay_sayisi": 150,
+  "kume_esigi": 0.38,
+  "arsiv_gun": 7,
+  "havuz_saat": 72,
+  "es_zamanli_indirme": 24,
+  "yayin_depo": ""
+}
