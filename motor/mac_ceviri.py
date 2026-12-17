@@ -60,6 +60,17 @@ def pil_durumu():
     return "Battery Power" in cikti, int(yuzde.group(1)) if yuzde else 100
 
 
+def tam_uyanik() -> bool:
+    """Mac gerçekten açık mı? Kapak kapalıyken yapılan kısa bakım uyanmalarında (DarkWake) ekran
+    yeteneği ("Graphics") yoktur; o zaman çalışılmaz. Bilgi alınamazsa çalışmaya izin verilir."""
+    try:
+        r = subprocess.run(["/usr/bin/pmset", "-g", "systemstate"], capture_output=True, text=True, timeout=10)
+        satir = next((x for x in r.stdout.splitlines() if "Capabilities" in x), "")
+        return not satir or "Graphics" in satir
+    except Exception:
+        return True
+
+
 def bekleyenleri_indir(adres: str):
     """(metinler, bulut_tarama_zamanı) döndürür."""
     url = adres.rstrip("/") + f"/bekleyen.json?t={int(time.time())}"
@@ -134,6 +145,9 @@ def calistir() -> int:
     sure_dk = float(ayar["mac_ceviri_dk"])
     if "--sure" in sys.argv:
         sure_dk = float(sys.argv[sys.argv.index("--sure") + 1])
+    if not tam_uyanik():
+        log("Mac çevirisi atlandı: Mac bakım uyanmasında (kapak kapalı ya da uykuda).")
+        return 0
     pilde, yuzde = pil_durumu()
     if pilde and yuzde < int(ayar["mac_ceviri_pil_alt"]):
         log(f"Mac çevirisi atlandı: pil %{yuzde}.")
