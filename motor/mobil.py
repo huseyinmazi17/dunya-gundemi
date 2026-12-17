@@ -99,6 +99,7 @@ def _sablon_surumu() -> str:
 def mobil_yaz(veri: dict) -> None:
     """Mobil uygulama dosyalarını mobil/ klasörüne yazar."""
     if not MOBIL_SABLON.exists():
+        log("Telefon uygulaması şablonu bulunamadı:", MOBIL_SABLON)
         return
     MOBIL.mkdir(exist_ok=True)
     surum = _sablon_surumu()
