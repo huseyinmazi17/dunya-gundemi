@@ -9,13 +9,14 @@ Bu yardımcı Mac uyanıkken (launchd: com.dunyagundemi.ceviri, saatte bir) çal
    (çeviriler veri/ceviri_onbellek.json'da da saklanır; aynı metin bir daha çevrilmez).
 3. Bekleyen listesinde olup Mac'te çevirisi bulunan her şeyi mac.json.gz olarak depodaki "ceviri"
    dalına tek commit halinde gönderir. Bulut bir sonraki taramada bunları önbelleğine ekler.
+4. En az 100 yeni çeviri gönderdiyse ve son bulut taraması 50 dakikadan eskiyse bulut taramasını hemen
+   başlatır; böylece çeviriler telefona dakikalar içinde gelir (saatte en fazla bir ek tarama).
 
 Kullanım:  python3 motor/mac_ceviri.py [--sure DAKIKA] [--gonderme]
 """
 from __future__ import annotations
 
 import gzip
-import hashlib
 import json
 import os
 import re
@@ -38,7 +39,9 @@ VARSAYILAN = {
 }
 CEVIRI_GIT = VERI / "ceviri_git"
 KILIT = VERI / ".ceviri_calisiyor"
-SON_GONDERIM = VERI / "mac_ceviri_son.txt"
+SON_GONDERIM = VERI / "mac_ceviri_son.json"   # son gönderilen çevirilerin anahtarları
+TETIK_ESIGI = 100        # bu kadar yeni çeviri gönderilince bulut taraması hemen başlatılır
+TETIK_ARALIK_DK = 50     # son bulut taraması bundan yeniyse başlatılmaz
 
 
 def ayarlar() -> dict:
@@ -57,12 +60,38 @@ def pil_durumu():
     return "Battery Power" in cikti, int(yuzde.group(1)) if yuzde else 100
 
 
-def bekleyenleri_indir(adres: str) -> list[dict]:
+def bekleyenleri_indir(adres: str):
+    """(metinler, bulut_tarama_zamanı) döndürür."""
     url = adres.rstrip("/") + f"/bekleyen.json?t={int(time.time())}"
     istek = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
     with urllib.request.urlopen(istek, timeout=60, context=_SSL) as y:
         veri = json.loads(y.read().decode("utf-8"))
-    return [x for x in veri.get("metinler", []) if isinstance(x, dict) and x.get("m")]
+    metinler = [x for x in veri.get("metinler", []) if isinstance(x, dict) and x.get("m")]
+    return metinler, float(veri.get("zaman") or 0)
+
+
+def bulut_taramasi_baslat(depo: str) -> bool:
+    """GitHub Actions'taki taramayı başlatır (anahtar Anahtar Zinciri'nden okunur, hiçbir yere yazılmaz)."""
+    m = re.match(r"https://(?:([^@/]+)@)?github\.com/([^/]+/[^/.]+)", depo or "")
+    if not m:
+        return False
+    girdi = f"protocol=https\nhost=github.com\nusername={m.group(1) or ''}\n\n"
+    r = subprocess.run(["/usr/bin/git", "credential", "fill"], input=girdi, capture_output=True, text=True,
+                       timeout=30, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+    anahtar = next((x[len("password="):] for x in r.stdout.splitlines() if x.startswith("password=")), "")
+    if not anahtar:
+        log("Mac çevirisi: bulut taraması başlatılamadı (anahtar bulunamadı).")
+        return False
+    istek = urllib.request.Request(
+        f"https://api.github.com/repos/{m.group(2)}/actions/workflows/tarama.yml/dispatches",
+        data=b'{"ref":"main"}', method="POST",
+        headers={"Authorization": f"Bearer {anahtar}", "Accept": "application/vnd.github+json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(istek, timeout=30, context=_SSL) as y:
+            return y.status == 204
+    except Exception as e:
+        log("Mac çevirisi: bulut taraması başlatılamadı:", getattr(e, "code", "") or type(e).__name__)
+        return False
 
 
 def _git(*args, zaman=180):
@@ -110,7 +139,7 @@ def calistir() -> int:
         log(f"Mac çevirisi atlandı: pil %{yuzde}.")
         return 0
     try:
-        bekleyen = bekleyenleri_indir(ayar["bulut_adres"])
+        bekleyen, bulut_zaman = bekleyenleri_indir(ayar["bulut_adres"])
     except Exception as e:
         log("Mac çevirisi: bekleyen liste indirilemedi:", e)
         return 0
@@ -141,16 +170,23 @@ def calistir() -> int:
         return 0
     govde = json.dumps({"zaman": int(time.time()), "ceviriler": dict(sorted(ceviriler.items()))},
                        ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    ozet = hashlib.sha1(json.dumps(sorted(ceviriler.items()), ensure_ascii=False).encode("utf-8")).hexdigest()
-    if SON_GONDERIM.exists() and SON_GONDERIM.read_text().strip() == ozet:
+    onceki = set(json_oku(SON_GONDERIM, []) or [])
+    yeni = len(set(ceviriler) - onceki)
+    if not yeni:
         log(f"Mac çevirisi: {len(ceviriler)} çeviri zaten gönderilmişti; değişiklik yok.")
         return 0
     if "--gonderme" in sys.argv:
-        log(f"Mac çevirisi: {len(ceviriler)} çeviri hazır (--gonderme: gönderilmedi).")
+        log(f"Mac çevirisi: {len(ceviriler)} çeviri hazır, {yeni} yeni (--gonderme: gönderilmedi).")
         return 0
-    if gonder(ayar["bulut_depo"], gzip.compress(govde, mtime=0), len(ceviriler)):
-        SON_GONDERIM.write_text(ozet)
-        log(f"Mac çevirisi: {len(ceviriler)} çeviri buluta gönderildi; sonraki bulut taramasında kullanılacak.")
+    if not gonder(ayar["bulut_depo"], gzip.compress(govde, mtime=0), len(ceviriler)):
+        return 0
+    SON_GONDERIM.write_text(json.dumps(sorted(ceviriler)), encoding="utf-8")
+    log(f"Mac çevirisi: {len(ceviriler)} çeviri ({yeni} yeni) buluta gönderildi.")
+    if yeni >= TETIK_ESIGI and time.time() - bulut_zaman > TETIK_ARALIK_DK * 60 and "--tetikleme" not in sys.argv:
+        if bulut_taramasi_baslat(ayar["bulut_depo"]):
+            log("Mac çevirisi: bulut taraması başlatıldı; çeviriler birkaç dakika içinde telefona gelir.")
+    else:
+        log("Mac çevirisi: çeviriler bir sonraki bulut taramasında kullanılacak.")
     return 0
 
 
