@@ -14,6 +14,7 @@ taramada yeniden denenir.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import queue
 import subprocess
@@ -57,7 +58,8 @@ class Cevirmen:
     # ------------------------------------------------------------ önbellek
     @staticmethod
     def _anahtar(metin: str) -> str:
-        return ozet_kimlik(metin, 20)
+        # Önbelleğe yazarken metin satır sonlarından arındırılıp kırpılır; okurken de aynısı yapılmalı.
+        return ozet_kimlik((metin or "").replace("\n", " ").strip(), 20)
 
     def al(self, metin: str):
         kayit = self.onbellek.get(self._anahtar(metin))
@@ -69,6 +71,27 @@ class Cevirmen:
     def _koy(self, kaynak: str, ceviri: str) -> None:
         self.onbellek[self._anahtar(kaynak)] = [ceviri.strip(), self._bugun]
         self.cevrilen += 1
+
+    def ice_aktar(self, yol: Path):
+        """Mac'in cihaz üstü Apple Çeviri ile ürettiği çevirileri önbelleğe ekler.
+
+        Dosya gzip'li JSON'dur: {"zaman": ..., "ceviriler": {anahtar: çeviri}}. Okunduktan sonra silinir.
+        Eklenen yeni çeviri sayısını döndürür; dosya yoksa None."""
+        if not yol.exists():
+            return None
+        try:
+            with gzip.open(yol, "rt", encoding="utf-8") as f:
+                gelen = (json.load(f) or {}).get("ceviriler") or {}
+        except Exception as e:
+            log("Mac çevirileri okunamadı:", e)
+            gelen = {}
+        yol.unlink(missing_ok=True)
+        eklenen = 0
+        for k, c in gelen.items():
+            if isinstance(k, str) and isinstance(c, str) and c.strip() and k not in self.onbellek:
+                self.onbellek[k] = [c.strip(), self._bugun]
+                eklenen += 1
+        return eklenen
 
     def kaydet(self, saklama_gun: int = 10) -> None:
         sinir = (simdi() - timedelta(days=saklama_gun)).strftime("%Y-%m-%d")

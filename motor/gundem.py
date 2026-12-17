@@ -623,6 +623,9 @@ def calistir() -> int:
 
     # 3) başlık çevirisi, 1. tur: önbellek + hızlı Google ucu (kümelemede Türkçe başlıklar da kullanılır)
     cevirmen = Cevirmen(ayar["ceviri"], ayar["ceviri_istek_siniri"], motor=ayar["ceviri_motoru"])
+    mac_gelen = cevirmen.ice_aktar(VERI / "mac_ceviri.json.gz")  # bulutta: Mac'in Apple çevirileri
+    if mac_gelen is not None:
+        log(f"Mac'ten gelen çeviriler: {mac_gelen} yeni.")
     cevrilecek = [h for h in haberler if h.kaynak["dil"] != "tr"]
     cevrilecek.sort(key=lambda h: (-h.kaynak["agirlik"], -h.sira))
     cevirmen.cevir([h.b for h in cevrilecek], [h.kaynak["dil"] for h in cevrilecek], google=True)
@@ -707,7 +710,26 @@ def calistir() -> int:
 
     # 7) son rapor
     rapor_yaz("son")
+    if ayar["ceviri"]:
+        bekleyen_yaz(metinler, ipuclari, cevirmen)
     return 0
+
+
+def bekleyen_yaz(metinler, ipuclari, cevirmen, azami: int = 6000) -> None:
+    """Hâlâ çevrilmemiş metinleri önem sırasıyla mobil/bekleyen.json'a yazar. Site ile yayınlanır;
+    Mac'teki çeviri yardımcısı (motor/mac_ceviri.py) bunları Apple Çeviri ile çevirip buluta geri gönderir."""
+    liste, gorulen = [], set()
+    for m, d in zip(metinler, ipuclari):
+        m = (m or "").replace("\n", " ").strip()
+        if not m or m in gorulen or cevirmen._anahtar(m) in cevirmen.onbellek:
+            continue
+        gorulen.add(m)
+        liste.append({"m": m, "d": d})
+        if len(liste) >= azami:
+            break
+    mobil.MOBIL.mkdir(exist_ok=True)
+    json_yaz(mobil.MOBIL / "bekleyen.json", {"zaman": int(time.time()), "metinler": liste})
+    log(f"Çeviri bekleyen metin: {len(liste)} (Mac yardımcısı için yayınlanır).")
 
 
 def main() -> int:

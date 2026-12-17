@@ -47,6 +47,17 @@ jobs:
             echo "Başlangıç verisi açıldı."
           fi
 
+      - name: Mac'in gönderdiği çevirileri al
+        # Mac uyanıkken Apple Çeviri ile çevirip depodaki "ceviri" dalına gönderir (motor/mac_ceviri.py).
+        run: |
+          if git fetch -q --depth=1 origin ceviri 2>/dev/null; then
+            mkdir -p veri
+            git show FETCH_HEAD:mac.json.gz > veri/mac_ceviri.json.gz
+            echo "Mac çevirileri alındı ($(git log -1 --format=%cd FETCH_HEAD))."
+          else
+            echo "Henüz Mac çevirisi yok."
+          fi
+
       - name: Tara, sınıflandır, önceliklendir, raporla
         run: python3 motor/gundem.py
 
