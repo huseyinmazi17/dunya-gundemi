@@ -12,12 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - model: gemma4_e4b
+          - model: e4b_dilli
             adres: google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/gemma-4-E4B_q4_0-it.gguf
-          - model: gemma4_e2b
-            adres: google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf
-          - model: qwen35_4b
-            adres: ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
+          - model: g12b_dilli
+            adres: google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf
     steps:
       - uses: actions/checkout@v7
       - name: Programı ve modeli indir
