@@ -15,6 +15,8 @@ ORNEKLER = [
     # Yerel yer adı metinde geçiyorsa sayılır
     ("TR", "tr", "Bursa'da zincirleme trafik kazası: 3 yaralı", "afet", "TR"),
     ("PE", "es", "Terremoto sacude Arequipa", "afet", "PE"),
+    # Can kaybı kelimeleri tek başına "afet" yapmaz
+    ("", "es", "Al menos 17 muertos en explosión suicida en Pakistán", "catisma", "PK"),
     # Öteki diller kendi sözlükleriyle
     ("RU", "ru", "В Екатеринбурге суд арестовал мэра", "hukuk", "RU"),
     ("JP", "ja", "北海道で地震、津波の心配なし", "afet", "JP"),

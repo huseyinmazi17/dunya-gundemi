@@ -185,13 +185,13 @@ class Eslestirici:
 KATEGORILER = [
     ("catisma", "Çatışma ve Güvenlik", 6, r"""
 war;wars;warfare;at war;conflict*;attack*;drone attack*;missile attack*;rocket attack*;air raid*;airstrike*;air strike*;drone strike*;missile strike*;shelling;shelled;
-strikes;tanker strike*;suicide bomb*;suicide attack*;terror attack*;car bomb*;bomber*;bombing*;bombed;gunman;gunmen;armed men;militia*;gunfire;shooting*;militant*;insurgen*;rebel*;jihadi*;terror*;isis;islamic state;
+strikes;tanker strike*;suicide bomb*;suicide attack*;suicide blast*;suicide explosion*;terror attack*;car bomb*;bomber*;bombing*;bombed;gunman;gunmen;armed men;militia*;gunfire;shooting*;militant*;insurgen*;rebel*;jihadi*;terror*;isis;islamic state;
 al-shabaab;al shabaab;boko haram;hamas;hezbollah;houthi*;taliban;wagner;troops;soldier*;offensive;
 invasion;invade*;occupied;ceasefire;truce;hostage*;frontline;front line;combat;clashes;clash;
 massacre*;casualt*;artillery;siege;armed group*;paramilitar*;assassinat*;kidnap*;abduct*;junta;
 killed in;security forces;counterattack*;ambush*;guerrilla*;rsf;rapid support forces;m23;
 ||
-intihar saldırı*;terör saldırı*;bombalı saldırı*;füze saldırı*;silahlı kişi*;silahlı grup*;savaş*;saldırı*;saldırd*;bombal*;bomba*;füze*;roket*;çatışma*;çatıştı*;öldürül*;hayatını kaybet*;
+intihar saldırı*;intihar bomba*;terör saldırı*;bombalı saldırı*;füze saldırı*;silahlı kişi*;silahlı grup*;savaş*;saldırı*;saldırd*;bombal*;bomba*;füze*;roket*;çatışma*;çatıştı*;öldürül*;hayatını kaybet*;
 militan*;isyancı*;terör*;cihatçı*;işid;deaş;pkk;ypg;hamas*;hizbullah*;husi*;taliban*;asker*;
 ateşkes*;rehine*;cephe*;topçu*;kuşatma*;işgal*;istila*;silahlı*;pusu*;suikast*;kaçırıl*;cunta*;
 katliam*;güvenlik güç*;hava saldırı*;insansız hava*;siha;kara harekat*;sınır ötesi*
@@ -356,6 +356,7 @@ def _konu_eslestirici(dil: str) -> Eslestirici:
 
 # Hemen her konudaki haberde geçebilen kelimeler yarım sayılır: "Noel günü kaza" kültür değil, afettir.
 _ZAYIF = re.compile(normal(
+    "death toll|injur|yaral|ölü sayısı|muertos|fallecid|herid|mortos|ferid|morts|bless|verletzt|tote|"
     "strikes deal|strikes a deal|christmas|holiday|noel|tatil|navid|nochebuena|weihnacht|heiligabend|kerst|jul$|natal|vianoc|viano|vánoc|vánoč|karácsony|"
     "kalėd|kūči|božić|božič|świ[ąę]t|wigili|crăciun|joulu|ziemassvēt|χριστουγ|χριστούγεννα|εορταστικ|γιορτ|рождеств|"
     "новогодн|коледа|коледн|クリスマス|年末年始|정월|크리스마스|새해|hospital|hastane|hôpita|hospita|ospedal|krankenhaus|"
