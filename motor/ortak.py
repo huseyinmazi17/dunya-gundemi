@@ -410,7 +410,7 @@ def kaynak_anahtari(url: str) -> str:
 
 def kaynaklari_oku() -> list[dict]:
     """kaynaklar/ altındaki CSV dosyalarını okur ve birleşik kaynak listesi döndürür."""
-    from sozluk import katman_agirligi, ulke_dili, KATEGORI_BOLGE  # döngüsel içe aktarımı önlemek için
+    from sozluk import katman_agirligi, ulke_dili  # döngüsel içe aktarımı önlemek için
 
     kaynaklar: dict[str, dict] = {}
     for dosya in sorted(KAYNAK_DIZIN.glob("*.csv")):
@@ -424,12 +424,11 @@ def kaynaklari_oku() -> list[dict]:
                 if "Kapsam" in satir:  # yerel/bölgesel tablo
                     kayit = {"anahtar": anahtar, "ad": ad, "url": url, "grup": "yerel",
                              "tur": "Yerel / bölgesel", "ulke": satir.get("Ülke (Türkçe)", "").strip(),
-                             "iso": (satir.get("ISO 3166") or "").strip().upper(),
-                             "csv_bolge": satir.get("Bölge", "").strip()}
+                             "iso": (satir.get("ISO 3166") or "").strip().upper()}
                 else:
                     tur = (satir.get("Kategori") or "").strip()
                     kayit = {"anahtar": anahtar, "ad": ad, "url": url, "grup": "uluslararasi",
-                             "tur": tur, "ulke": "", "iso": "", "csv_bolge": KATEGORI_BOLGE.get(tur, "")}
+                             "tur": tur, "ulke": "", "iso": ""}
                 kayit["agirlik"] = katman_agirligi(kayit["tur"])
                 kayit["dil"] = ulke_dili(kayit["iso"], kayit["url"])
                 eski = kaynaklar.get(anahtar)

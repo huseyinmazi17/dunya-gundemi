@@ -397,7 +397,7 @@ var KISA = { diplomasi: "Diplomasi", siyaset: "Siyaset ve Seçim", ekonomi: "Eko
   savunma: "Savunma", teknoloji: "Teknoloji", hukuk: "Hukuk ve Yargı", afet: "Afetler", iklim: "İklim ve Çevre",
   toplum: "Toplum", kultur: "Kültür ve Spor", catisma: "Çatışma", saglik: "Sağlık",
   ortadogu: "Orta Doğu ve K. Afrika", latinamerika: "Latin Amerika", afrika: "Sahra Altı Afrika",
-  asyapasifik: "Doğu Asya ve Pasifik", avrasya: "Rusya ve Avrasya" };
+  asyapasifik: "Doğu Asya ve Pasifik", avrasya: "Rusya ve Avrasya", kuresel: "Yeri belirtilmeyen" };
 var seviye = M.seviye || {};
 var trOlay = O.filter(function (o) { return o.tr; });
 
@@ -409,7 +409,7 @@ document.title = "Dünya Gündemi · " + (M.tarih_yazi || "");
 
 /* ------------------------------------------------ sekmeler */
 var SEKMELER = [
-  ["ozet", "Günün Özeti"], ["bolgeler", "Bölgeler"], ["konular", "Konular"], ["turkiye", "Türkiye", trOlay.length],
+  ["ozet", "Günün Özeti"], ["konular", "Konular"], ["bolgeler", "Bölgeler"], ["turkiye", "Türkiye", trOlay.length],
   ["akis", "Tüm Olaylar", O.length], ["kaynaklar", "Kaynaklar", K.length], ["arsiv", "Arşiv", (D.arsiv || []).length]
 ];
 $("#sekmeler").innerHTML = SEKMELER.map(function (s) {
@@ -501,7 +501,7 @@ function konuPaneli() {
   return '<section class="panel panel-ic"><div class="bolum-baslik"><h2>Konu dağılımı</h2><span class="ek">olay sayısı</span></div>' + cubuklar(satirlar, "kat") + "</section>";
 }
 function bolgePaneli() {
-  var satirlar = D.bolgeler.filter(function (b) { return bolgeSayim[b.id]; }).sort(function (a, b) { return bolgeSayim[b.id] - bolgeSayim[a.id]; }).map(function (b) {
+  var satirlar = D.bolgeler.filter(function (b) { return bolgeSayim[b.id]; }).sort(function (a, b) { return (a.id === "kuresel") - (b.id === "kuresel") || bolgeSayim[b.id] - bolgeSayim[a.id]; }).map(function (b) {
     return { id: b.id, ad: esc(KISA[b.id] || b.ad), d: bolgeSayim[b.id], sag: sayi(bolgeSayim[b.id]), ipucu: b.ad + ": " + sayi(bolgeSayim[b.id]) + " olay" };
   });
   return '<section class="panel panel-ic"><div class="bolum-baslik"><h2>Bölge dağılımı</h2><span class="ek">olay sayısı</span></div>' + cubuklar(satirlar, "bol") + "</section>";
@@ -520,7 +520,7 @@ function yontemAciklamasi() {
     "<li><b>Olay kümeleme:</b> Farklı kaynakların aynı gelişmeyi anlatan haberleri, başlıklardaki ortak kelime ve ülkelere göre tek bir “olay” altında birleştirilir.</li>" +
     "<li><b>Öncelik puanı:</b> olayı aktaran kaynak sayısı ve kaynağın ağırlığı (küresel ajans &gt; uluslararası yayın &gt; bölgesel &gt; yerel) en büyük etkendir; buna ciddiyet işaretleri (can kaybı, saldırı, deprem, darbe…), bildirilen kayıp sayısı, konunun ağırlığı ve tazelik eklenir.</li>" +
     "<li><b>Seviyeler:</b> " + rozet("kritik") + " günün en önemli ~12 olayı · " + rozet("yuksek") + " geniş yankı bulan gelişmeler · " + rozet("orta") + " izlenmesi gerekenler · " + rozet("dusuk") + " tek kaynaklı yerel haberler.</li>" +
-    "<li><b>Konu ve ülke:</b> Türkçe ve İngilizce anahtar kelime sözlüğüyle belirlenir (motor/sozluk.py dosyasından düzenlenebilir). Yapay zekâ kullanılmaz; her sabah aynı kurallar çalışır.</li></ul></div></details>";
+    "<li><b>Konu, ülke ve bölge:</b> yalnızca haberin metnine bakılarak, 29 dildeki anahtar kelime sözlükleriyle belirlenir; haberi veren kuruluşun ülkesi hesaba katılmaz. Metinde yer adı geçmeyen haberler “Küresel / Yeri belirtilmeyen” altında durur (sözlükler: motor/sozluk.py ve motor/diller.py). Yapay zekâ kullanılmaz; her sabah aynı kurallar çalışır.</li></ul></div></details>";
 }
 
 GORUNUM.bolgeler = function () {
@@ -559,7 +559,7 @@ GORUNUM.turkiye = function () {
   var yerel = trOlay.filter(function (o) { return dis.indexOf(o) < 0; });
   var out = '<div class="izgara"><div><div class="bolum-baslik"><h2>Dünya basınında Türkiye</h2><span class="ek">' + dis.length + " olay · Türkiye'yi anan veya ilgilendiren</span></div>";
   out += dis.length ? '<div class="liste panel">' + dis.slice(0, 80).map(satir).join("") + "</div>" : '<div class="panel bos">Bugün uluslararası kaynaklarda Türkiye ile ilgili haber bulunamadı.</div>';
-  out += '</div><aside class="yan"><section class="panel blok"><div class="blok-ust"><h3>Yerel basından<span>' + yerel.length + " olay</span></h3>" +
+  out += '</div><aside class="yan"><section class="panel blok"><div class="blok-ust"><h3>Yalnızca yerel basında<span>' + yerel.length + " olay</span></h3>" +
     '<div class="meta"><span>' + K.filter(function (k) { return k.iso === "TR"; }).map(function (k) { return esc(k.ad); }).join(" · ") + "</span></div></div>" +
     (yerel.length ? yerel.slice(0, 25).map(mini).join("") : '<div class="bos">Yerel kaynaklardan haber yok.</div>') + "</section></aside></div>";
   return out;

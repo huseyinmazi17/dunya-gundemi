@@ -184,10 +184,10 @@ nav.alt button[aria-selected="true"] { color: var(--vurgu); }
 <nav class="alt" role="tablist" aria-label="Bölümler">
   <button data-sekme="ozet" role="tab" aria-selected="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg>Özet</button>
-  <button data-sekme="bolgeler" role="tab" aria-selected="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg>Bölgeler</button>
   <button data-sekme="konular" role="tab" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Konular</button>
+  <button data-sekme="bolgeler" role="tab" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg>Bölgeler</button>
   <button data-sekme="turkiye" role="tab" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a6.2 6.2 0 1 0 0 11 5 5 0 1 1 0-11z"/><path d="m17.6 9.6.7 1.6 1.7.1-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.1z"/></svg>Türkiye</button>
   <button data-sekme="ara" role="tab" aria-selected="false">
@@ -206,7 +206,7 @@ var KISA = { diplomasi: "Diplomasi", siyaset: "Siyaset", ekonomi: "Ekonomi", ene
   savunma: "Savunma", teknoloji: "Teknoloji", hukuk: "Hukuk ve yargı", afet: "Afetler", iklim: "İklim ve çevre",
   toplum: "Toplum", kultur: "Kültür ve spor", catisma: "Çatışma", saglik: "Sağlık", genel: "Genel",
   ortadogu: "Orta Doğu ve K. Afrika", latinamerika: "Latin Amerika", afrika: "Sahra Altı Afrika",
-  asyapasifik: "Doğu Asya ve Pasifik", avrasya: "Rusya ve Avrasya", guneyasya: "Güney Asya", kuzeyamerika: "Kuzey Amerika" };
+  asyapasifik: "Doğu Asya ve Pasifik", avrasya: "Rusya ve Avrasya", guneyasya: "Güney Asya", kuzeyamerika: "Kuzey Amerika", kuresel: "Yeri belirtilmeyen" };
 var sekme = "ozet", secBolge = null, secKonu = null, araFiltre = "hepsi";
 var cizildi = {}, konum = {}, LISTELER = {}, yigin = [], sonYukleme = 0, yukleniyor = false;
 
@@ -280,7 +280,7 @@ GORUNUM.ozet = function () {
   var orta = O.filter(function (o) { return o.s === "orta"; });
   var out = "";
   if (simdiDk() - (M.zaman || 0) > 360) {
-    out += '<div class="uyari">Son tarama ' + once(M.zaman) + " yapıldı. Mac uyku modunda ya da kapalı olabilir; açıldığında rapor kendiliğinden yenilenir.</div>";
+    out += '<div class="uyari">Son tarama ' + once(M.zaman) + " yapıldı; bulut taraması gecikmiş olabilir. Yeni tarama bitince rapor kendiliğinden yenilenir.</div>";
   }
   out += '<div class="sayaclar">' +
     '<div class="sayac"><b>' + sayi(sv.kritik) + "</b><span>" + rozet("kritik").replace(">Kritik<", "><") + "Kritik</span></div>" +
@@ -325,7 +325,7 @@ GORUNUM.konular = function () {
 GORUNUM.turkiye = function () {
   var tr = O.filter(function (o) { return o.tr; });
   return bolum("Türkiye ile ilgili olaylar", '<span class="ek">' + sayi(tr.length) + " olay</span>") +
-    '<p class="not">Türkiye\'nin geçtiği haberler ve yerel Türk kaynakları, önem sırasıyla.</p>' + liste("turkiye", tr, true, 25);
+    '<p class="not">Metninde Türkiye geçen haberler, önem sırasıyla (haberi kimin yazdığına bakılmaz).</p>' + liste("turkiye", tr, true, 25);
 };
 GORUNUM.ara = function () {
   return '<div class="ara-kap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>' +

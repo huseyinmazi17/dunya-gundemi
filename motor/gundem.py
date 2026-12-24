@@ -159,11 +159,14 @@ def _zaman(v: dict) -> datetime:
 
 # ====================================================================== 2. ANALİZ
 _JETON = re.compile(r"[a-zäçğöşüñ0-9]+")
+_AY = (r"(?:ocak|şubat|mart|nisan|mayis|haziran|temmuz|ağustos|eylül|ekim|kasim|aralik|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|"
+       r"ene|abr|ago|dic|dez)[a-zçğş]*")
+_TARIH = re.compile(r"\b\d{1,2}(?:\s+de)?\s+%s|\b%s\.?\s+\d{1,2}\b" % (_AY, _AY))  # "24 Aralık" ortak diye günlük bültenler birleşmesin
 
 
 def jetonlar(metin: str) -> list[str]:
     cikti = []
-    for j in _JETON.findall(normal(metin)):
+    for j in _JETON.findall(_TARIH.sub(" ", normal(metin))):
         if j.isdigit():
             if len(j) >= 2 and not (1990 <= int(j) <= 2100):
                 cikti.append("#" + j)
@@ -176,32 +179,23 @@ def jetonlar(metin: str) -> list[str]:
 
 class Haber:
     __slots__ = ("id", "k", "kaynak", "b", "o", "u", "t", "r", "b_tr", "o_tr", "kat", "kats", "ulk",
-                 "cid", "kayip", "bolge", "vek", "norm", "sira", "tr")
+                 "cid", "kayip", "bolge", "vek", "norm", "sira")
 
 
 def analiz_et(h: Haber) -> None:
-    baslik = h.b + " | " + h.b_tr if h.b_tr and h.b_tr != h.b else h.b
-    ozet = h.o + " | " + h.o_tr if h.o_tr and h.o_tr != h.o else h.o
-    bk, bb, ok, ob = normal(baslik), normal_buyuk(baslik), normal(ozet), normal_buyuk(ozet)
-    h.kat, h.kats, _ = sz.siniflandir(bk, bb, ok, ob)
+    """Konu, ülke ve bölge yalnızca haberin METNİNDEN çıkarılır; kaynağın menşei haberin yeri sayılmaz."""
     kaynak = h.kaynak
-    kiso = kaynak.get("iso", "")
-    ulk = sz.ulke_bul([bk, ok], [bb, ob], kiso)
-    yerel = kaynak["grup"] == "yerel" and kiso in sz.ULKELER
-    if yerel and not ulk:
-        ulk[kiso] = 1  # metinde ülke yoksa yerel kaynağın kendi ülkesi
-    h.ulk = ulk
-    h.cid, h.kayip = sz.ciddiyet(bk + " " + ok, bb + " " + ob)
-    ilk = ulk.most_common(1)[0] if ulk else None
-    if yerel and (not ilk or (ilk[0] != kiso and ilk[1] < 2)):
-        h.bolge = sz.ulke_bolgesi(kiso)  # yerel haberde zayıf yabancı ülke anışı bölgeyi değiştirmesin
-    elif ilk:
-        h.bolge = sz.ulke_bolgesi(ilk[0])
-    elif kaynak.get("csv_bolge") in sz.BOLGE_ADI:
-        h.bolge = kaynak["csv_bolge"]
-    else:
-        h.bolge = "kuresel"
-    h.tr = "TR" in ulk or kaynak.get("iso") == "TR"
+    dil = sz.dil_sez(h.b + " " + h.o, kaynak["dil"])
+    ham = [(dil, 1, h.b), (dil, 0, h.o)]
+    if h.b_tr and h.b_tr != h.b:
+        ham.append(("tr", 1, h.b_tr))
+    if h.o_tr and h.o_tr != h.o:
+        ham.append(("tr", 0, h.o_tr))
+    ham = [(d, baslik, normal(m), normal_buyuk(m)) for d, baslik, m in ham if m]
+    h.kat, h.kats, _ = sz.siniflandir([(d, 3 if baslik else 1, k, b) for d, baslik, k, b in ham], h.u)
+    h.ulk = sz.belirgin(sz.ulke_bul([(d, 2 if baslik else 1, k, b) for d, baslik, k, b in ham], kaynak.get("iso", "")))
+    h.cid, h.kayip = sz.ciddiyet(" ".join(k for *_, k, _ in ham), " ".join(b for *_, b in ham))
+    h.bolge = sz.ulke_bolgesi(h.ulk.most_common(1)[0][0]) if h.ulk else "kuresel"
 
 
 def vektorlestir(haberler: list[Haber]) -> None:
@@ -209,7 +203,8 @@ def vektorlestir(haberler: list[Haber]) -> None:
     df = Counter()
     for h in haberler:
         js = jetonlar(h.b_tr or h.b)
-        js += ["@" + iso for iso, _ in h.ulk.most_common(3)]
+        if len(js) >= 3:  # çevrilmemiş Arapça/Japonca haberler yalnızca ortak ülke yüzünden birleşmesin
+            js += ["@" + iso for iso, _ in h.ulk.most_common(3)]
         belgeler.append(js)
         df.update(set(js))
     n = max(1, len(haberler))
@@ -229,12 +224,20 @@ class Olay:
         self.uyeler = [ilk]
         self.toplam = dict(ilk.vek)
         self.norm = 1.0
+        self.ulk = Counter(ilk.ulk)
+
+    def baska_yer(self, h: Haber) -> bool:
+        """İkisinin de yeri belli ve ortak ülkeleri yoksa aynı olay olamaz ("3 ölü, 2 yaralı" Teksas'ta ve Meksika'da).
+        Yeri belli: ülke başlıkta ya da en az iki kez geçiyor; özette bir kez anılması yetmez."""
+        belli = min(max(u.values(), default=0) for u in (h.ulk, self.ulk)) >= 2
+        return belli and not (h.ulk.keys() & sz.belirgin(self.ulk).keys())
 
     def benzerlik(self, h: Haber) -> float:
         return sum(v * self.toplam.get(j, 0.0) for j, v in h.vek.items()) / self.norm
 
     def ekle(self, h: Haber) -> None:
         self.uyeler.append(h)
+        self.ulk.update(h.ulk)
         for j, v in h.vek.items():
             self.toplam[j] = self.toplam.get(j, 0.0) + v
         self.norm = math.sqrt(sum(v * v for v in self.toplam.values())) or 1.0
@@ -254,7 +257,7 @@ def kumele(haberler: list[Haber], esik: float) -> list[Olay]:
             if ortak_ < 2:
                 break
             s = olaylar[oi].benzerlik(h)
-            if s > en_puan:
+            if s > en_puan and not olaylar[oi].baska_yer(h):
                 en, en_puan = oi, s
         if en is not None and en_puan >= esik:
             olay = olaylar[en]
@@ -285,22 +288,17 @@ def olay_ozellikleri(o: Olay, simdi_: datetime) -> dict:
     cesit = len({k["iso"] or k["tur"] for k in kaynaklar.values()})
     kat_oy = Counter()
     for h in o.uyeler:
-        kat_oy[h.kat] += h.kaynak["agirlik"] * (0.3 if h.kat == "genel" else 1.0)
+        kat_oy[h.kat] += h.kaynak["agirlik"] * (0.2 if h.kat == "genel" else 1.0)  # "genel": konu kelimesi bulunamadı
         for k2 in h.kats:
             kat_oy[k2] += h.kaynak["agirlik"] * 0.4
     kat = kat_oy.most_common(1)[0][0]
     kats = [k for k, v in kat_oy.most_common(4) if k not in (kat, "genel") and v >= kat_oy[kat] * 0.35][:2]
-    ulk = Counter()
-    for h in o.uyeler:
-        ulk.update(h.ulk)
+    ulk = sz.belirgin(o.ulk)
     cid = max(h.cid for h in o.uyeler)
     kayip = max(h.kayip for h in o.uyeler)
     zamanlar = [h.t for h in o.uyeler]
     son = max(zamanlar)
-    if ulk:
-        bolge = sz.ulke_bolgesi(ulk.most_common(1)[0][0])
-    else:
-        bolge = Counter(h.bolge for h in o.uyeler).most_common(1)[0][0]
+    bolge = sz.ulke_bolgesi(ulk.most_common(1)[0][0]) if ulk else "kuresel"
     # temsilci haber: yüksek ağırlıklı kaynak + merkeze yakın başlık + özeti olan
     temsilci = max(o.uyeler, key=lambda h: (h.kaynak["agirlik"] + o.benzerlik(h) * 0.8 +
                                              (0.3 if h.o else 0) + (0.15 if h.r else 0)))
@@ -309,7 +307,7 @@ def olay_ozellikleri(o: Olay, simdi_: datetime) -> dict:
             - (5 if kat == "kultur" else 0))
     return {"kaynaklar": kaynaklar, "kapsam": kapsam, "kat": kat, "kats": kats, "ulk": ulk, "cid": cid,
             "kayip": kayip, "ilk": min(zamanlar), "son": son, "bolge": bolge, "temsilci": temsilci,
-            "puan": round(puan, 1), "tr": any(h.tr for h in o.uyeler)}
+            "puan": round(puan, 1), "tr": "TR" in ulk}
 
 
 def _icerik_vektoru(o: Olay) -> dict:
