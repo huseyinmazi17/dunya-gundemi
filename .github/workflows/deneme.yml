@@ -12,19 +12,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - model: nllb
-            paket: ctranslate2==4.9.5 huggingface-hub==2.8.0 tokenizers
-          - model: madlad
-            paket: ctranslate2==4.9.5 huggingface-hub==2.8.0 sentencepiece==0.2.3
-          - model: firefox
-            paket: bergamot==0.4.5 ctranslate2==4.9.5 sentencepiece==0.2.3 sacremoses "transformers<5" torch --extra-index-url https://download.pytorch.org/whl/cpu
+          - model: gemma4_e4b
+            adres: google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/gemma-4-E4B_q4_0-it.gguf
+          - model: gemma4_e2b
+            adres: google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/gemma-4-E2B_q4_0-it.gguf
+          - model: qwen35_4b
+            adres: ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.10"
-      - run: pip install -q ${{ matrix.paket }}
-      - run: python deneme/cevir.py ${{ matrix.model }}
+      - name: Programı ve modeli indir
+        run: |
+          curl -sSfL -o llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/b13706/llama-b13706-bin-ubuntu-x64.tar.gz"
+          echo "08e18ed1329cfde9c86605ca414719e9de5079872a85f7dcfbd0e56ab769385d  llama.tar.gz" | sha256sum -c
+          mkdir -p llama && tar -xzf llama.tar.gz -C llama --strip-components=1
+          curl -sSfL -o model.gguf "https://huggingface.co/${{ matrix.adres }}"
+          ls -la llama model.gguf | head -20; nproc; free -g | head -2
+      - run: python3 deneme/dil_modeli.py ${{ matrix.model }} model.gguf
       - name: Sonucu gönder
         if: always()
         run: |
