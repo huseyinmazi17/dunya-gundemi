@@ -1,0 +1,34 @@
+name: Çeviri modeli denemesi
+on:
+  push:
+    branches: [deneme]
+permissions:
+  contents: write
+jobs:
+  cevir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: nllb
+            paket: ctranslate2==4.9.5 huggingface-hub==2.8.0 tokenizers
+          - model: madlad
+            paket: ctranslate2==4.9.5 huggingface-hub==2.8.0 sentencepiece==0.2.3
+          - model: firefox
+            paket: bergamot==0.4.5 ctranslate2==4.9.5 sentencepiece==0.2.3 sacremoses "transformers<5" torch --extra-index-url https://download.pytorch.org/whl/cpu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+      - run: pip install -q ${{ matrix.paket }}
+      - run: python deneme/cevir.py ${{ matrix.model }}
+      - name: Sonucu gönder
+        if: always()
+        run: |
+          [ -n "$(ls sonuc 2>/dev/null)" ] || exit 0
+          git config user.name "Dunya Gundemi"; git config user.email "dunya-gundemi@localhost"
+          git checkout -q --orphan sonuc && git rm -rfq --cached . && git add -f sonuc && git commit -qm "Deneme sonucu: ${{ matrix.model }}"
+          git push -qf origin HEAD:refs/heads/deneme-sonuc-${{ matrix.model }}
