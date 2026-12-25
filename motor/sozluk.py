@@ -539,7 +539,7 @@ NO|avrupa|Norveç|norway;norwegian*;oslo;bergen;stavanger;norveç*
 OM|ortadogu|Umman|C:Oman;omani;muscat;umman*
 PK|guneyasya|Pakistan|pakistan*;islamabad*;karachi;lahore;balochistan*;baluchistan*;khyber*;peshawar;shehbaz;belucistan*
 PW|asyapasifik|Palau|C:Palau
-PS|ortadogu|Filistin|palestin*;gaza*;west bank;ramallah;filistin*;gazze*;batı şeria*
+PS|ortadogu|Filistin|palestin*;gaza*;west bank;ramallah;bethlehem;nablus*;filistin*;gazze*;batı şeria*;beytüllahim*
 PA|latinamerika|Panama|panama*
 PG|asyapasifik|Papua Yeni Gine|papua new guinea;port moresby;papua yeni gine*
 PY|latinamerika|Paraguay|paraguay*;asuncion

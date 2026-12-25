@@ -23,6 +23,7 @@ ORNEKLER = [
     ("JP", "ja", "北海道で地震、津波の心配なし", "afet", "JP"),
     ("YE", "ar", "قصف مدفعي على مدينة تعز", "catisma", "YE"),
     ("DE", "de", "Bundesliga: Dortmund gewinnt Pokalspiel", "kultur", "DE"),
+    ("", "en", "Airstrike hits outskirts of Bethlehem and Nablus", "catisma", "PS"),
 ]
 
 
