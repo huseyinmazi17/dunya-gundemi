@@ -44,6 +44,9 @@ def sina_ceviri() -> None:
     assert not model_uygun("Gužve na ulazu u BiH", "Gužve na ulazu u BiH")                      # çevrilmemiş
     assert not model_uygun("Mulig innbruddsforsøk", "Stavanger'de " + "girişimci " * 30)        # takılıp tekrarlamış
     assert not model_uygun("Truce", "")
+    assert model_uygun("Houthis claim attack in Gaza", "Husiler Gazze'deki saldırıyı üstlendi")
+    assert not model_uygun("Christmas in occupied West Bank", "İşgal altındaki Batı Kudüs'te Noel")
+    assert not model_uygun("Floods in DRC's Kinshasa", "Sudan Demokratik Cumhuriyeti'nin Kinşasa kentinde sel")
 
 
 if __name__ == "__main__":

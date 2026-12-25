@@ -33,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
 
-from ortak import KOK, UA, VERI, _SSL, json_oku, json_yaz, log, ozet_kimlik, simdi
+from ortak import KOK, UA, VERI, _SSL, json_oku, json_yaz, log, normal, ozet_kimlik, simdi
 
 UC = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t"
 ONBELLEK = VERI / "ceviri_onbellek.json"
@@ -59,6 +59,33 @@ DIL_ADI = {
     "pl": "Polish", "ro": "Romanian", "fa": "Persian", "ko": "Korean", "ka": "Georgian", "bg": "Bulgarian",
     "et": "Estonian", "is": "Icelandic", "lv": "Latvian", "sk": "Slovak", "sl": "Slovenian", "el": "Greek", "cs": "Czech"}
 
+# Modelin sık yanlış çevirdiği adlar: (özgün metindeki kalıp, Türkçesi | kabul edilen öteki yazımlar).
+# İlk yazım yönergeye eklenir; hiçbiri çeviride yoksa çeviri atılır.
+AD_TABLOSU = [(re.compile(k), t.split("|")) for k, t in (
+    (r"West Bank|Cisjord[aâ]ni[ae]|Cisgiordania|Westjordanland|الضفة الغربية", "Batı Şeria"),
+    (r"Beth?lehem|Bethléem|Betlemme|بيت لحم", "Beytüllahim|Beytlehem"),
+    (r"Gaza|غزة|[Сс]ектор\w* Газ|в Газе", "Gazze"),
+    (r"Ho?uthi|Hut[ií]|hut[ií]|Huthi|Houti|الحوثي|[Хх]усит", "Husi"),
+    (r"He[zs]bol+ah?|Hisbollah|Hezbolá|حزب الله|Хезболл", "Hizbullah"),
+    (r"Hormuz|Ormuz|هرمز|Ормуз", "Hürmüz"),
+    (r"Damascus|Damas[ck][ou]s?\b|à Damas|دمشق|Дамаск", "Şam"),
+    (r"\bISIS\b|Islamic State|Estado Islámico|État islamique|Islamischer Staat", "DEAŞ|IŞİD|İslam Devleti"),
+    (r"Kashmir|Cachemir[ae]|Kaschmir", "Keşmir"),
+    (r"\bJammu\b", "Cammu|Jammu"),
+    (r"\bFatah\b", "El Fetih|Fetih|Fatah"),
+    (r"Sana'?a\b|Saná\b|صنعاء", "Sana"),
+    (r"\bDRC\b|\bRDC\b|DR Congo|RD Congo|Democratic Republic of (?:the )?Congo", "Kongo Demokratik Cumhuriyeti|KDC|DR Kongo|Demokratik Kongo"),
+)]
+
+
+def _adlar(kaynak: str) -> list:
+    return [(m.group(0), t) for k, t in AD_TABLOSU for m in [k.search(kaynak or "")] if m]
+
+
+def adlar_dogru(kaynak: str, ceviri: str) -> bool:
+    c = normal(ceviri)
+    return all(any(normal(y) in c for y in t) for _, t in _adlar(kaynak))
+
 
 def _sayilar(metin: str) -> set:
     metin = re.sub(r"\d+(?=\s*[月월])", "", metin)  # Japonca/Korece ay numarası Türkçede ay adı olur
@@ -66,10 +93,10 @@ def _sayilar(metin: str) -> set:
 
 
 def model_uygun(kaynak: str, ceviri: str) -> bool:
-    """Modelin bariz hatalarını eler: çevirmeden bırakma, takılıp tekrarlama, sayı kaybetme. Elenen metin özgün
+    """Modelin bariz hatalarını eler: çevirmeden bırakma, takılıp tekrarlama, sayı kaybetme, bilinen bir adı yanlış yazma. Elenen metin özgün
     dilinde kalır. Anlam hatasını (ör. olumsuzluğun kaybolması) yakalayamaz."""
     return (bool(ceviri) and ceviri.casefold() != kaynak.casefold() and len(ceviri) <= 2.5 * len(kaynak) + 40
-            and _sayilar(kaynak) <= _sayilar(ceviri))
+            and _sayilar(kaynak) <= _sayilar(ceviri) and adlar_dogru(kaynak, ceviri))
 
 
 class Cevirmen:
@@ -97,7 +124,11 @@ class Cevirmen:
         return ozet_kimlik((metin or "").replace("\n", " ").strip(), 20)
 
     def al(self, metin: str):
-        kayit = self.onbellek.get(self._anahtar(metin))
+        k = self._anahtar(metin)
+        kayit = self.onbellek.get(k)
+        if kayit and not adlar_dogru(metin, kayit[0]):
+            del self.onbellek[k]  # adı yanlış yazılmış eski çeviri: yeniden çevrilsin
+            return None
         if kayit:
             kayit[1] = self._bugun  # son kullanım
             return kayit[0]
@@ -324,6 +355,9 @@ class Cevirmen:
                 return None
             yonerge = MODEL_YONERGE.format(tur="headline" if len(m) <= 160 else "summary",
                                            dil=DIL_ADI.get(ipucu.get(m, ""), "the original language"))
+            adlar = _adlar(m)
+            if adlar:
+                yonerge += " Use these Turkish names: " + "; ".join(f"{a} = {t[0]}" for a, t in adlar) + "."
             istek = urllib.request.Request(MODEL_ADRES + "/v1/chat/completions", json.dumps({
                 "messages": [{"role": "system", "content": yonerge}, {"role": "user", "content": m}],
                 "temperature": 0, "max_tokens": 240, "chat_template_kwargs": {"enable_thinking": False},

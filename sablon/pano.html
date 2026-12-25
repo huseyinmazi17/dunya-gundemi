@@ -516,7 +516,7 @@ function kavramPaneli() {
 function yontemAciklamasi() {
   return '<details class="panel yontem"><summary>Haberler nasıl seçiliyor ve önceliklendiriliyor?</summary><div class="panel-ic"><ul>' +
     "<li><b>Toplama:</b> Listedeki " + sayi(M.kaynak_toplam) + " kaynağın RSS akışları gün boyunca düzenli taranır; akışı olmayan siteler Google Haberler üzerinden izlenir.</li>" +
-    "<li><b>Çeviri:</b> Başlıklar ve önemli özetler otomatik çeviriyle Türkçeye çevrilir (Google Çeviri; Mac'te çalışırken cihaz üstü Apple Çeviri de kullanılır). Çevrilemeyenler sonraki taramalarda tamamlanır; özgün başlık olay panelinde durur.</li>" +
+    "<li><b>Çeviri:</b> Başlıklar ve önemli özetler otomatik çeviriyle Türkçeye çevrilir (bulutta Gemma 4, Mac'te Apple Çeviri), en önemli olaylardan başlanır. Makine çevirisi hatalı olabilir; özgün başlık olay panelinde durur.</li>" +
     "<li><b>Olay kümeleme:</b> Farklı kaynakların aynı gelişmeyi anlatan haberleri, başlıklardaki ortak kelime ve ülkelere göre tek bir “olay” altında birleştirilir.</li>" +
     "<li><b>Öncelik puanı:</b> olayı aktaran kaynak sayısı ve kaynağın ağırlığı (küresel ajans &gt; uluslararası yayın &gt; bölgesel &gt; yerel) en büyük etkendir; buna ciddiyet işaretleri (can kaybı, saldırı, deprem, darbe…), bildirilen kayıp sayısı, konunun ağırlığı ve tazelik eklenir.</li>" +
     "<li><b>Seviyeler:</b> " + rozet("kritik") + " günün en önemli ~12 olayı · " + rozet("yuksek") + " geniş yankı bulan gelişmeler · " + rozet("orta") + " izlenmesi gerekenler · " + rozet("dusuk") + " tek kaynaklı yerel haberler.</li>" +
