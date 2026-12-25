@@ -46,6 +46,7 @@ VARSAYILAN_AYARLAR = {
 HAVUZ = VERI / "havuz.json"
 DURUM = VERI / "kaynak_durum.json"
 TREND = VERI / "trend.json"
+TOPLAMA_ANI = VERI / "toplama_ani.json"
 GECMIS = VERI / "gecmis"
 GECMIS.mkdir(exist_ok=True)
 
@@ -355,7 +356,7 @@ def cevirileri_uygula(haberler, cevirmen) -> None:
 
 def oncelikli_ceviri_listesi(olaylar, ozellikler, ozet_olay_sayisi: int):
     """Çevrilecek metinleri okuyucunun göreceği sıraya göre dizer: önce kritik/yüksek olayların başlıkları,
-    sonra önemli olayların özetleri, sonra orta olaylar ve en son kalan tek kaynaklı haberler."""
+    sonra bunların özetleri, sonra orta olayların başlıkları, sonra üye haberlerin özetleri ve en son kalanlar."""
     metinler, ipuclari = [], []
 
     def ekle(h, ozet=False):
@@ -380,12 +381,12 @@ def oncelikli_ceviri_listesi(olaylar, ozellikler, ozet_olay_sayisi: int):
     for o, oz in ust:
         for h in uyeler(o):
             ekle(h)
-    for o, oz in list(zip(olaylar, ozellikler))[:ozet_olay_sayisi]:
-        for h in uyeler(o)[:8]:
-            ekle(h, ozet=True)
     for o, oz in orta:
         for h in uyeler(o):
             ekle(h)
+    for o, oz in list(zip(olaylar, ozellikler))[:ozet_olay_sayisi]:
+        for h in uyeler(o)[:8]:
+            ekle(h, ozet=True)
     for o, oz in zip(olaylar, ozellikler):
         ekle(oz["temsilci"])
     for o in olaylar:
@@ -590,7 +591,12 @@ def calistir() -> int:
     calisan = sum(1 for d in kaynak_durum.values() if d["cekilen"] > 0)
     log(f"Toplama bitti: {calisan}/{len(kaynaklar)} kaynaktan veri alındı.")
     # Raporun tarih/saati: verinin toplandığı an. Tarama Mac uykusuna denk gelip uzarsa başlangıç saati yanıltır.
+    # --toplama-yok son toplamanın saatini korur: çeviri sonrası yenilenen rapor daha taze haber içeriyor gibi görünmesin.
     simdi_ = simdi()
+    if "--toplama-yok" in sys.argv:
+        simdi_ = datetime.fromtimestamp(json_oku(TOPLAMA_ANI, simdi_.timestamp()), simdi_.tzinfo)
+    else:
+        json_yaz(TOPLAMA_ANI, simdi_.timestamp())
     yerel_simdi = simdi_.astimezone(TR_SAAT)
     bugun = yerel_simdi.strftime("%Y-%m-%d")
     havuz = json_oku(HAVUZ, {}) or {}
@@ -683,7 +689,7 @@ def calistir() -> int:
             f"({meta['sure']} sn). Kritik: {seviye_sayim.get('kritik', 0)}, yüksek: {seviye_sayim.get('yuksek', 0)}, "
             f"Türkçe başlık: %{meta['ceviri']['oran']}.")
 
-    # 6) çeviri, 2. tur: önem sırasıyla (Google sınırdaysa cihaz üstü Apple Çeviri, süre bütçesiyle)
+    # 6) çeviri, 2. tur: önem sırasıyla (Google sınırdaysa cihaz üstü Apple Çeviri ya da model, süre bütçesiyle)
     metinler, ipuclari = oncelikli_ceviri_listesi(olaylar, ozellikler, ayar["ozet_cevirisi_olay_sayisi"])
     sure_dk = ayar["ceviri_sure_dk"]
     if "--ceviri-sure" in sys.argv:

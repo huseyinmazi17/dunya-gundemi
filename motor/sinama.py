@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Sınıflandırma kurallarının kısa sınaması: /usr/bin/python3 motor/sinama.py
 bulut/gonder.sh göndermeden önce çalıştırır; sözlükte bir yazım hatası buluta gitmesin diye."""
+from ceviri import model_uygun  # noqa: E402
 from gundem import Haber, analiz_et
 
 # (kaynağın ülkesi, dili, başlık, beklenen konu, beklenen ülke ya da "" = metinde yer yok)
@@ -36,6 +37,16 @@ def sina() -> None:
         assert ulke or h.bolge == "kuresel", baslik
 
 
+def sina_ceviri() -> None:
+    assert model_uygun("Quake kills 340,000 on December 12", "Deprem 12 Aralık'ta 340.000 can aldı")
+    assert model_uygun("[12월 24일] 제주도지사", "[24 Aralık] Jeju Valisi")
+    assert not model_uygun("Truce extended for 48 hours", "Ateşkes 24 saat uzatıldı")          # sayı değişmiş
+    assert not model_uygun("Gužve na ulazu u BiH", "Gužve na ulazu u BiH")                      # çevrilmemiş
+    assert not model_uygun("Mulig innbruddsforsøk", "Stavanger'de " + "girişimci " * 30)        # takılıp tekrarlamış
+    assert not model_uygun("Truce", "")
+
+
 if __name__ == "__main__":
     sina()
+    sina_ceviri()
     print("Sınıflandırma sınaması geçti (%d örnek)." % len(ORNEKLER))

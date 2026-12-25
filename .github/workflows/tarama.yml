@@ -98,9 +98,52 @@ jobs:
         if: steps.yayin.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
+      # Gündem yukarıda yayımlandı. Bundan sonrası başlıkları Türkçeleştirip sayfayı yeniler; bir adım hata verirse
+      # yayımlanan gündem olduğu gibi kalır.
+      - name: Çeviri modelini indir
+        # Gemma 4 E4B (Google, Apache 2.0) ve llama.cpp; sürümler sabit, özetleri denetlenir.
+        run: |
+          mkdir -p model && cd model
+          curl -sSfL --retry 3 -o llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/b13706/llama-b13706-bin-ubuntu-x64.tar.gz"
+          curl -sSfL --retry 3 -o model.gguf "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/4b4a2c1d584be7264f87aac328a1bc739ce81b6c/gemma-4-E4B_q4_0-it.gguf"
+          sha256sum -c <<'OZET'
+          08e18ed1329cfde9c86605ca414719e9de5079872a85f7dcfbd0e56ab769385d  llama.tar.gz
+          676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee  model.gguf
+          OZET
+          tar -xzf llama.tar.gz --strip-components=1
+
+      - name: Başlıkları Türkçeye çevir, raporu yenile
+        run: python3 motor/gundem.py --toplama-yok --ceviri-sure 20
+
+      - name: Çevirileri sonraki tarama için sakla
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            veri
+            rapor/arsiv
+          key: durum-${{ github.run_id }}-ceviri
+
+      - name: Yenilenen siteyi hazırla
+        run: |
+          rm -rf _site && mkdir -p _site/masaustu
+          cp -R mobil/. _site/
+          cp rapor/index.html _site/masaustu/index.html
+          if [ -d rapor/arsiv ]; then cp -R rapor/arsiv _site/masaustu/arsiv; fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: turkce-site
+          path: _site
+
+      - name: Türkçeleşen sayfayı yayınla
+        continue-on-error: true  # geçici yayın hatası: çeviriler saklandı, sonraki taramada görünür
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: turkce-site
+
       - name: Zamanlamayı canlı tut
         # GitHub, 60 gün hareketsiz kalan herkese açık depolarda zamanlanmış işleri kapatır.
-        if: github.event_name == 'schedule'
+        if: always() && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/tarama.yml/enable" || true

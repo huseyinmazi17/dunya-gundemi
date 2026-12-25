@@ -492,7 +492,7 @@ function yukle(elle) {
     .then(function (y) { if (!y.ok) throw new Error("HTTP " + y.status); return y.json(); })
     .then(function (d) {
       if (!d || !d.olaylar) throw new Error("boş veri");
-      var yeni = !D || d.meta.zaman !== M.zaman;
+      var yeni = !D || d.meta.zaman !== M.zaman || d.meta.ceviri_oran !== M.ceviri_oran;
       hazirla(d);
       sonYukleme = Date.now();
       if (yeni) tumunuCiz();

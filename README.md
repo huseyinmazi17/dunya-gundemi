@@ -1,7 +1,8 @@
 # Dünya Gündemi
 
 Dünya ve yerel/bölgesel medyadan günlük haber taraması: toplama, sınıflandırma, önceliklendirme, Türkçe rapor.
-Dil modeli kullanılmaz; kurallar, sözlükler ve kümeleme ile sabit biçimde çalışır.
+Sınıflandırma ve önceliklendirme kurallar, sözlükler ve kümeleme ile sabit biçimde çalışır; dil modeli kullanılmaz.
+Yalnız başlık ve özet çevirisi, taramayı yapan bilgisayarda çalışan açık lisanslı Gemma 4 E4B modeliyle yapılır (`motor/ceviri.py`).
 
 - **Telefon uygulaması:** https://huseyinmazi17.github.io/dunya-gundemi/
 - **Masaüstü görünümü:** https://huseyinmazi17.github.io/dunya-gundemi/masaustu/
