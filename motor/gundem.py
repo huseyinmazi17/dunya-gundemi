@@ -178,9 +178,35 @@ def jetonlar(metin: str) -> list[str]:
     return cikti
 
 
+_DEPREM = re.compile(r"deprem|quake|sismo|temblor|tiembla|terremot|seisme|erdbeb|aardbev|jordb[aä]v|jordskj|jordsk[aä]lv|maanj[aä]r|"
+                     r"trz[eę]sien|potres|cutremur|földreng|zemestr|zemetr|dreb[eė]j|gempa|землетр|σεισμ|زلزال|地震|지진")
+_BUYUKLUK = re.compile(r"(?<![\d.,%])([2-9][.,]\d)(?!\d|\s?(?:mi|mr|bil|bin|km))|magnitud\w*\s+(?:de\s+|of\s+)?([2-9])(?![\d.,])")
+
+
+def deprem_buyuklugu(metin: str) -> float:
+    """Başlık bir depremin büyüklüğünü veriyorsa o sayı, yoksa 0."""
+    metin = normal(metin)
+    m = _DEPREM.search(metin) and _BUYUKLUK.search(metin)
+    return float((m.group(1) or m.group(2)).replace(",", ".")) if m else 0.0
+
+
+def ayri_deprem(a, b) -> bool:
+    """Deprem haberleri hep aynı kalıpla yazılır; benzer başlık aynı deprem demek değildir. Birinin yeri belirsizse ayrı
+    sayılır (6 ve üstü seyrek olduğundan birleşebilir). İkisinin büyüklüğü de belliyse ortak ülke ve yakın büyüklük aranır;
+    kurumların ilk ölçümleri biraz farklı olabilir."""
+    buyuk = max(a.buyukluk, b.buyukluk)
+    if buyuk and bool(a.ulk) != bool(b.ulk):
+        return buyuk < 6
+    if not (a.buyukluk and b.buyukluk):
+        return False
+    if a.ulk and not (a.ulk.keys() & b.ulk.keys()):
+        return True
+    return abs(a.buyukluk - b.buyukluk) > (0.25 if min(a.buyukluk, b.buyukluk) < 6 else 0.65)
+
+
 class Haber:
     __slots__ = ("id", "k", "kaynak", "b", "o", "u", "t", "r", "b_tr", "o_tr", "kat", "kats", "ulk",
-                 "cid", "kayip", "bolge", "vek", "norm", "sira")
+                 "cid", "kayip", "bolge", "vek", "norm", "sira", "buyukluk")
 
 
 def analiz_et(h: Haber) -> None:
@@ -197,6 +223,7 @@ def analiz_et(h: Haber) -> None:
     h.ulk = sz.belirgin(sz.ulke_bul([(d, 2 if baslik else 1, k, b) for d, baslik, k, b in ham], kaynak.get("iso", "")))
     h.cid, h.kayip = sz.ciddiyet(" ".join(k for *_, k, _ in ham), " ".join(b for *_, b in ham))
     h.bolge = sz.ulke_bolgesi(h.ulk.most_common(1)[0][0]) if h.ulk else "kuresel"
+    h.buyukluk = deprem_buyuklugu(h.b)
 
 
 def vektorlestir(haberler: list[Haber]) -> None:
@@ -226,10 +253,13 @@ class Olay:
         self.toplam = dict(ilk.vek)
         self.norm = 1.0
         self.ulk = Counter(ilk.ulk)
+        self.buyukluk = ilk.buyukluk
 
     def baska_yer(self, h: Haber) -> bool:
         """İkisinin de yeri belli ve ortak ülkeleri yoksa aynı olay olamaz ("3 ölü, 2 yaralı" Teksas'ta ve Meksika'da).
         Yeri belli: ülke başlıkta ya da en az iki kez geçiyor; özette bir kez anılması yetmez."""
+        if ayri_deprem(self, h):
+            return True
         belli = min(max(u.values(), default=0) for u in (h.ulk, self.ulk)) >= 2
         return belli and not (h.ulk.keys() & sz.belirgin(self.ulk).keys())
 
@@ -239,6 +269,7 @@ class Olay:
     def ekle(self, h: Haber) -> None:
         self.uyeler.append(h)
         self.ulk.update(h.ulk)
+        self.buyukluk = self.buyukluk or h.buyukluk
         for j, v in h.vek.items():
             self.toplam[j] = self.toplam.get(j, 0.0) + v
         self.norm = math.sqrt(sum(v * v for v in self.toplam.values())) or 1.0
@@ -330,7 +361,7 @@ def birlestir(olaylar: list[Olay], ozellikler: list[dict], esik: float = 0.35, n
         for j in range(i + 1, ust):
             if j in silinen:
                 continue
-            if ulkeler[i] and ulkeler[j] and not (ulkeler[i] & ulkeler[j]):
+            if ulkeler[i] and ulkeler[j] and not (ulkeler[i] & ulkeler[j]) or ayri_deprem(olaylar[i], olaylar[j]):
                 continue
             a, b = vekler[i], vekler[j]
             if len(a) > len(b):

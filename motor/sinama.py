@@ -2,7 +2,7 @@
 """Sınıflandırma kurallarının kısa sınaması: /usr/bin/python3 motor/sinama.py
 bulut/gonder.sh göndermeden önce çalıştırır; sözlükte bir yazım hatası buluta gitmesin diye."""
 from ceviri import model_uygun  # noqa: E402
-from gundem import Haber, analiz_et
+from gundem import Haber, analiz_et, birlestir, kumele, vektorlestir
 
 # (kaynağın ülkesi, dili, başlık, beklenen konu, beklenen ülke ya da "" = metinde yer yok)
 ORNEKLER = [
@@ -38,6 +38,32 @@ def sina() -> None:
         assert ulke or h.bolge == "kuresel", baslik
 
 
+def sina_deprem() -> None:
+    """Aynı depremin haberleri birleşir; başka ülkenin, başka büyüklükteki ya da yeri belirsiz deprem ayrı kalır."""
+    depremler = [
+        ("en", "5.1-magnitude earthquake hits Bangladesh, tremors felt in Assam", "BD"),
+        ("en", "5.1-magnitude earthquake strikes Bangladesh, felt in Assam", "BD"),
+        ("en", "4.8-magnitude earthquake strikes Himachal Pradesh, felt in Assam", "Himachal"),
+        ("es", "Se registra sismo de 4.1 de magnitud", "belirsiz"),
+        ("es", "Se registra sismo de magnitud 4.1 en Perú", "PE"),
+        ("es", "Se registra sismo de magnitud 4 en Perú", "PE"),
+        ("es", "Se registra sismo en Chile", "CL"),
+    ]
+    haberler = []
+    for i, (dil, baslik, _) in enumerate(depremler):
+        h = Haber()
+        h.kaynak = {"iso": "", "dil": dil, "grup": "uluslararasi", "agirlik": 1}
+        h.b, h.o, h.b_tr, h.o_tr, h.u, h.sira = baslik, "", "", "", "https://ornek.test/haber", i
+        analiz_et(h)
+        haberler.append(h)
+    vektorlestir(haberler)
+    olaylar = kumele(haberler, 0.38)
+    birlestir(olaylar, [{"ulk": o.ulk} for o in olaylar])
+    yer = {b: y for _, b, y in depremler}
+    kumeler = sorted(sorted({yer[h.b] for h in o.uyeler}) for o in olaylar)
+    assert kumeler == [["BD"], ["CL"], ["Himachal"], ["PE"], ["belirsiz"]], kumeler
+
+
 def sina_ceviri() -> None:
     assert model_uygun("Quake kills 340,000 on December 12", "Deprem 12 Aralık'ta 340.000 can aldı")
     assert model_uygun("[12월 24일] 제주도지사", "[24 Aralık] Jeju Valisi")
@@ -52,5 +78,6 @@ def sina_ceviri() -> None:
 
 if __name__ == "__main__":
     sina()
+    sina_deprem()
     sina_ceviri()
     print("Sınıflandırma sınaması geçti (%d örnek)." % len(ORNEKLER))
