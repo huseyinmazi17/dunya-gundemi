@@ -47,7 +47,9 @@ def sina_deprem() -> None:
         ("es", "Se registra sismo de 4.1 de magnitud", "belirsiz"),
         ("es", "Se registra sismo de magnitud 4.1 en Perú", "PE"),
         ("es", "Se registra sismo de magnitud 4 en Perú", "PE"),
+        ("es", "Se registra sismo de magnitud 4.0 en Cintalapa", "belirsiz-2"),
         ("es", "Se registra sismo en Chile", "CL"),
+        ("es", "Se registra sismo de magnitud 6.0 en Filipinas", "PH"),
     ]
     haberler = []
     for i, (dil, baslik, _) in enumerate(depremler):
@@ -61,7 +63,7 @@ def sina_deprem() -> None:
     birlestir(olaylar, [{"ulk": o.ulk} for o in olaylar])
     yer = {b: y for _, b, y in depremler}
     kumeler = sorted(sorted({yer[h.b] for h in o.uyeler}) for o in olaylar)
-    assert kumeler == [["BD"], ["CL"], ["Himachal"], ["PE"], ["belirsiz"]], kumeler
+    assert kumeler == [["BD"], ["CL"], ["Himachal"], ["PE"], ["PH"], ["belirsiz"], ["belirsiz-2"]], kumeler
 
 
 def sina_ceviri() -> None:

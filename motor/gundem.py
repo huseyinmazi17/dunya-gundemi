@@ -191,17 +191,14 @@ def deprem_buyuklugu(metin: str) -> float:
 
 
 def ayri_deprem(a, b) -> bool:
-    """Deprem haberleri hep aynı kalıpla yazılır; benzer başlık aynı deprem demek değildir. Birinin yeri belirsizse ayrı
-    sayılır (6 ve üstü seyrek olduğundan birleşebilir). İkisinin büyüklüğü de belliyse ortak ülke ve yakın büyüklük aranır;
-    kurumların ilk ölçümleri biraz farklı olabilir."""
-    buyuk = max(a.buyukluk, b.buyukluk)
-    if buyuk and bool(a.ulk) != bool(b.ulk):
-        return buyuk < 6
-    if not (a.buyukluk and b.buyukluk):
-        return False
-    if a.ulk and not (a.ulk.keys() & b.ulk.keys()):
+    """Deprem haberleri hep aynı kalıpla yazılır; benzer başlık aynı deprem demek değildir. 6'dan küçüklerde ortak ülke
+    şarttır; daha büyükler seyrek olduğundan yeri belirsiz haber de katılabilir. İki büyüklük de belliyse yakın olmalı
+    (kurumların ilk ölçümleri biraz farklı olabilir)."""
+    ortak_ulke = a.ulk.keys() & b.ulk.keys()
+    if not ortak_ulke and (0 < max(a.buyukluk, b.buyukluk) < 6 or (a.buyukluk and b.buyukluk and a.ulk and b.ulk)):
         return True
-    return abs(a.buyukluk - b.buyukluk) > (0.25 if min(a.buyukluk, b.buyukluk) < 6 else 0.65)
+    return bool(a.buyukluk and b.buyukluk) and (
+        abs(a.buyukluk - b.buyukluk) > (0.25 if min(a.buyukluk, b.buyukluk) < 6 else 0.65))
 
 
 class Haber:
